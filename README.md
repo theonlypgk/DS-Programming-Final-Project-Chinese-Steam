@@ -71,6 +71,22 @@ Or, after step 5, run the whole notebook in one command: `jupyter nbconvert --to
 
 # II. Data science life cycle
 
+## 1. Business understanding
+
+Chinese-speaking players are one of the largest groups on Steam, but a translation costs a studio money and time. We want to help a studio decide whether that cost is worth it.
+
+**Main question:** should a Steam game support Simplified Chinese, for which genres, and when?
+
+| | Question |
+|---|---|
+| SQ1 | How much larger is the reach of games with Simplified Chinese, and in which genres? |
+| SQ2 | Does adding Simplified Chinese after launch still increase reach, and in which genres? |
+| SQ3 | For each genre: translate at launch, later, or not a priority? |
+
+**Reach** means how many players a game gets to. It is measured by the number of reviews (positive and negative), because Steam does not publish sales and only someone who has the game can review it, so a game with more players usually has more reviews. In leaked sales data of 11,445 Steam games, units sold and number of reviews had a correlation of over 90% (Kontus, 2021).
+
+Only a small part of the players writes a review, so 8 reviews per month stand for many more than 8 new players. The number of reviews is therefore used to compare games with each other, and not to count their players.
+
 ## 2. Data collection
 
 We use the Steam Games Dataset by FronkonGames (Hugging Face `FronkonGames/steam-games-dataset`, MIT license), which has one row per game. SQ2 wants to know how many % more reviews games get after adding Chinese, compared to games of the same genre that did not add it. So we need the languages and the number of reviews of every game at two dates, before (January 2024) and after (June 2026). Both are saved in `data/raw/`, because the online dataset keeps being updated and our results must stay the same on every run. Details are in [data/README.md](data/README.md).
