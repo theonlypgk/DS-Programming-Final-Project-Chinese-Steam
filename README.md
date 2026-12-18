@@ -28,6 +28,47 @@ The notebook `scripts/steam_chinese_analysis.ipynb` has the same sections as thi
 
 **Files**
 
+```
+scripts/steam_chinese_analysis.ipynb   all the code
+requirements.txt                       exact package versions
+data/README.md                         description of the dataset
+data/raw/                              the two input files (Git LFS), never changed
+outputs/tables/                        stage 3: output tables as csv (read back by stages 4-5)
+outputs/eda/                           stage 4: EDA tables and figures
+outputs/results/                       stage 5: result tables and figures
+report/                                report, reflections, slides
+```
+
+- `data/` = input only; `outputs/` = everything the notebook writes → Run All writes it again.
+
+**Needed (install once)**
+- [Git](https://git-scm.com) with [Git LFS](https://git-lfs.com) (the Windows installer of Git already includes Git LFS)
+- Python 3.12 or 3.13
+- [VS Code](https://code.visualstudio.com) with the Python and Jupyter extensions
+
+**Steps**
+1. Open a terminal (VS Code: *Terminal → New Terminal*).
+2. Turn on Git LFS, once per computer: `git lfs install`
+3. Download the project: `git clone https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam.git`
+4. Go into the project folder: `cd data2010-steam-chinese`
+5. Install the packages: `pip install -r requirements.txt`
+6. In VS Code: *File → Open Folder* → choose `data2010-steam-chinese`, then open `scripts/steam_chinese_analysis.ipynb`.
+7. *Select Kernel* (top right) → choose the Python used in step 5.
+8. Click *Run All*.
+
+Or, after step 5, run the whole notebook in one command: `jupyter nbconvert --to notebook --execute --inplace scripts/steam_chinese_analysis.ipynb`
+
+**If something goes wrong**
+- `data/raw/games_2026.csv` is only a few lines (not ~400 MB) → run `git lfs pull` in the project folder.
+- `ModuleNotFoundError` → the kernel is not the Python of step 5 → choose it again (step 7).
+- Project already cloned before → get the latest version with `git pull`.
+
+**How to read the notebook**
+- The steps have the same numbers as in this file (for example 3.1.4 or 4.1.2).
+- The comments above each block of code explain what the block does and why it is needed.
+
+---
+
 # II. Data science life cycle
 
 ## 2. Data collection
