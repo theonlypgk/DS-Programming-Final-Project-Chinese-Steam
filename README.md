@@ -50,9 +50,9 @@ report/                                report, reflections, slides
 1. Open a terminal (VS Code: *Terminal → New Terminal*).
 2. Turn on Git LFS, once per computer: `git lfs install`
 3. Download the project: `git clone https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam.git`
-4. Go into the project folder: `cd data2010-steam-chinese`
+4. Go into the project folder: `cd DS-Programming-Final-Project-Chinese-Steam`
 5. Install the packages: `pip install -r requirements.txt`
-6. In VS Code: *File → Open Folder* → choose `data2010-steam-chinese`, then open `scripts/steam_chinese_analysis.ipynb`.
+6. In VS Code: *File → Open Folder* → choose `DS-Programming-Final-Project-Chinese-Steam`, then open `scripts/steam_chinese_analysis.ipynb`.
 7. *Select Kernel* (top right) → choose the Python used in step 5.
 8. Click *Run All*.
 
