@@ -36,7 +36,7 @@ The 11 columns the project reads (the other 29 are not used):
 Not used: Full audio languages, Estimated owners, Peak CCU, Required age, DLC count, About the game, Reviews, Header
 image, Website, Support url, Support email, Windows, Mac, Linux, Metacritic score, Metacritic
 url, User score, Score rank, Achievements, Recommendations, Notes, Average playtime forever,
-Average playtime two weeks, Median playtime forever, Median playtime two weeks, Categories,
+Average playtime two weeks, Median playtime forever, Median playtime two weeks, Publishers, Categories,
 Screenshots, Movies.
 
 ## Known problems in the raw files

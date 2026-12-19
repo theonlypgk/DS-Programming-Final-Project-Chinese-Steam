@@ -47,6 +47,8 @@ _quarto.yml                            settings to build the report
 - Python 3.12 or 3.13
 - [VS Code](https://code.visualstudio.com) with the Python and Jupyter extensions
 - [Quarto](https://quarto.org) to build the report
+  - Windows: open PowerShell and run `winget install Posit.Quarto`
+  - Mac: open Terminal and run `brew install --cask quarto` (needs [Homebrew](https://brew.sh))
 
 **Steps**
 1. Open a terminal (VS Code: *Terminal → New Terminal*).
@@ -64,6 +66,8 @@ Or, after step 5, run the whole notebook in one command: `jupyter nbconvert --to
 **If something goes wrong**
 - `data/raw/games_2026.csv` is only a few lines (not ~400 MB) → run `git lfs pull` in the project folder.
 - `ModuleNotFoundError` → the kernel is not the Python of step 5 → choose it again (step 7).
+- `quarto` is not recognized (Windows) or `command not found: quarto` (Mac) → Quarto is not installed, or the terminal was opened before it was installed → install it, then close and reopen VS Code.
+- `Jupyter is not available in this Python installation` when building the report → Quarto uses another Python than the one of step 5 → install the packages there too: `py -m pip install -r requirements.txt` (Windows) or `python3 -m pip install -r requirements.txt` (Mac).
 - Project already cloned before → get the latest version with `git pull`.
 
 **How to read the notebook**
@@ -76,7 +80,7 @@ Or, after step 5, run the whole notebook in one command: `jupyter nbconvert --to
 
 ## 1. Business understanding
 
-Chinese-speaking players are one of the largest groups on Steam, but a translation costs a studio money and time. We want to help a studio decide whether that cost is worth it.
+Mandarin Chinese has more native speakers than any other language, about 990 million ([Ethnologue, 2025](https://de.statista.com/statistik/daten/studie/674488/umfrage/sprachen-weltweit-mit-den-meisten-muttersprachlern)). Simplified Chinese is also the second most used language on Steam: in the survey of November 2026, 21.90% of the surveyed users had Steam in Simplified Chinese vs 39.50% in English ([Valve, 2026](https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam)). However, the problem is that for non-Chinese studios, reaching these players means translating the game, which costs money and time. We want to help a studio decide whether that cost is worth it.
 
 **Main question:** should a Steam game support Simplified Chinese, for which genres, and when?
 

@@ -1,7 +1,7 @@
 ---
 title: "Simplified Chinese support and reach on Steam"
 subtitle: "DATA2010 Data Science Programming, final project"
-author: "Khánh, Hưng, Phú, Chí Minh, Khúc"   # replace with the full names
+author: "Phùng Gia Khánh, Trần Chí Minh, Trần Minh Phú, Đinh Khải Hưng, Khúc Nhật Minh"
 format:
   typst:
     papersize: a4
@@ -11,6 +11,7 @@ format:
     mainfont: "Times New Roman"
     fontsize: 12pt
     number-sections: true
+    section-numbering: "1.1.1"
     toc: false
 execute:
   echo: false      # hide the code in the PDF
@@ -18,105 +19,50 @@ execute:
 jupyter: python3
 ---
 
-<!--
-HOW TO BUILD THE PDF
-  Run in the project folder:  quarto render
-  The result is report/report.pdf.
+**GitHub repository:** [theonlypgk/DS-Programming-Final-Project-Chinese-Steam](https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam)
 
-HOW TO WRITE
-  Text between these arrows is a note and does not appear in the PDF.
-  Write normal Markdown under each heading.
-  Never type a result by hand. Compute it in a code cell and insert it in the text (see section 1.1).
-
-LENGTH: sections 1 to 6 together have at most 10 pages, including figures and tables.
--->
-
-```{python}
-# Read the tables saved by the notebook, so that every number in the report comes from the code.
-import pandas as pd
-
-games_clean = pd.read_csv("../outputs/tables/pcd_games_clean.csv")
-sq2_panel = pd.read_csv("../outputs/tables/pcd_sq2_panel.csv")
-
-# Compute the numbers used in the text.
-n_games = len(games_clean)
-share_zh = games_clean["has_zh"].mean()
-n_panel = len(sq2_panel)
-n_added = sq2_panel["added_zh"].sum()
-```
-
-**GitHub repository:** <https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam>
-
-# Introduction
-
-<!-- About 1.5 pages. -->
-
-## Dataset
-
-<!-- Source, size, variables, license and known problems. Example of numbers inserted by code: -->
-
-After cleaning, `{python} f"{n_games:,}"` games are left for SQ1, and `{python} f"{share_zh:.0%}"` of them have Simplified Chinese. For SQ2, `{python} f"{n_panel:,}"` games are followed from January 2024 to June 2026, and `{python} f"{n_added:,}"` of them added Simplified Chinese.
+# Introduction - 1.5 pages
 
 ## Motivation
 
-<!-- Why the question matters to a game studio. -->
+- Mandarin Chinese has more native speakers than any other language, about 990 million ([Ethnologue, 2025](#ethnologue-2025)).
+- Simplified Chinese is the second most used language on Steam. In the survey of November 2026, 21.90% of the surveyed users had Steam in Simplified Chinese vs 39.50% in English ([Valve, 2026](#valve-2026)).
+- However, the problem is that for non-Chinese studios, reaching these players means translating the game, which costs money and time.
+- This project helps a studio decide whether that cost is worth it, for which genres, and when to translate.
+- The benefit is measured by reach, which means how many players a game gets to. Steam does not publish sales, so reach is measured by the number of reviews, both positive and negative. Only someone who has the game can review it, so a game with more players usually has more reviews.
+- In leaked sales data of 11,445 Steam games, units sold and number of reviews had a correlation of over 90% ([Kontus, 2021](#kontus-2021)).
 
 ## Research questions
 
-<!-- Main question, SQ1, SQ2, SQ3. -->
+**Main question:** should a Steam game support Simplified Chinese, for which genres, and when?
 
-# SQ1: How much larger is the reach of games with Simplified Chinese, and in which genres?
+| | Question |
+|:---|:------------------------------|
+| SQ1 | How much larger is the reach of games with Simplified Chinese, and in which genres? |
+| SQ2 | Does adding Simplified Chinese after launch still increase reach, and in which genres? |
+| SQ3 | For each genre: translate at launch, later, or not a priority? |
 
-<!-- About 2.5 pages. -->
+## Dataset
 
-## Introduction
+### Data collection
 
-<!-- Why this question matters and which columns it uses. -->
+- The data come from the Steam Games Dataset ([FronkonGames, 2024](#fronkongames-2024), [2026](#fronkongames-2026)), which is free to use on Hugging Face under the MIT license. Each row is one game on Steam.
+- The project asks how many more reviews a game gets after adding Simplified Chinese, compared with games of the same genre that did not add it. This needs the same games at two dates, so two snapshots of the dataset are used.
+- The first snapshot is from 11 January 2024 (85,103 games) and the second from 20 June 2026 (125,855 games). The 2026 file has one extra column (`Discount`).
+- The online dataset keeps being updated, so a copy of both files is saved in the project repository. Every run then gives the same results.
 
-## Approach
+### Data wrangling
 
-<!-- What is compared with what, which model is used, and why these charts were chosen. -->
+- The raw dataset does not say how many players a game has or when it added Simplified Chinese, so it cannot answer the research questions directly.
+- No better open dataset was found, so both gaps are filled from the two snapshots. The number of reviews is used to measure reach. A game that had no Chinese in 2024 but has Simplified Chinese in 2026 is counted as having added it.
+- 11 columns are kept and the other 29 are dropped. The reasons are listed in @tbl-kept and @tbl-dropped in the Appendix.
 
-## Analysis
+### Understanding the data
 
-<!-- Example of a table made by code. Write @tbl-genre or @fig-sq1 in the text to link to a table or figure. -->
+- No game appears twice in either file, so each row can be treated as one game.
+- Reviews, languages, release date and price have no missing values. Some games have no tags or genres, so they cannot be given a genre.
 
-```{python}
-#| label: tbl-genre
-#| tbl-cap: "Games with Simplified Chinese, by genre"
-by_genre = games_clean.groupby("genre_group")["has_zh"].agg(["size", "sum", "mean"]).reset_index()
-by_genre.columns = ["Genre", "Games", "With Chinese", "Share"]
-by_genre["Games"] = by_genre["Games"].map("{:,}".format)
-by_genre["With Chinese"] = by_genre["With Chinese"].map("{:,}".format)
-by_genre["Share"] = by_genre["Share"].map("{:.0%}".format)
-by_genre.style.hide(axis="index")
-```
-
-<!-- Example of a figure saved by the notebook. -->
-
-![Median reviews per game with and without Simplified Chinese, by genre](../outputs/eda/4_1_4_reviews_with_vs_without_chinese.png){#fig-sq1 width=90%}
-
-## Discussion
-
-<!-- What the result means for a studio, and its limitations. -->
-
-# SQ2: Does adding Simplified Chinese after launch still increase reach, and in which genres?
-
-<!-- About 2.5 pages. -->
-
-## Introduction
-
-## Approach
-
-## Analysis
-
-![Median growth of reviews from January 2024 to June 2026, by number of other languages added](../outputs/eda/4_2_2_review_growth_by_language_added.png){#fig-sq2 width=85%}
-
-## Discussion
-
-# SQ3: For each genre, translate at launch, later, or not a priority?
-
-<!-- About 1.5 pages. -->
+# SQ1: How much larger is the reach of games with Simplified Chinese, and in which genres? - 2.5 pages
 
 ## Introduction
 
@@ -126,53 +72,90 @@ by_genre.style.hide(axis="index")
 
 ## Discussion
 
-# Conclusion
+# SQ2: Does adding Simplified Chinese after launch still increase reach, and in which genres? - 2.5 pages
 
-<!-- About 1 page. Answer the main question and give the recommendations. -->
+## Introduction
 
-# Life cycle reflection
+## Approach
 
-<!-- About 1 page. Cover all 7 steps of the Data Science Life Cycle. -->
+## Analysis
 
-{{< pagebreak >}}
+## Discussion
 
-# Team contribution {.unnumbered}
+# SQ3: For each genre, translate at launch, later, or not a priority? - 1.5 pages
 
-<!-- Not counted in the 10 pages. At most 1 page. -->
+## Introduction
 
-| Member    | Role | Contribution |
-|:----------|:-----|:-------------|
-| Khánh     |      |              |
-| Hưng      |      |              |
-| Phú       |      |              |
-| Chí Minh  |      |              |
-| Khúc      |      |              |
+## Approach
 
-{{< pagebreak >}}
+## Analysis
 
-# Individual reflections {.unnumbered}
+## Discussion
 
-<!-- Each member writes their own: at most 250 words, "I", covering role, contribution,
-     challenges, what was learned, and what could be done better. -->
+# Conclusion - 1 page
 
-## Khánh {.unnumbered}
-
-## Hưng {.unnumbered}
-
-## Phú {.unnumbered}
-
-## Chí Minh {.unnumbered}
-
-## Khúc {.unnumbered}
+# Life cycle reflection - 1 page
 
 {{< pagebreak >}}
 
-# References {.unnumbered}
+# Team contribution - 1 page {.unnumbered}
 
-<!-- At most 1 page. -->
+| Member          | Role | Contribution |
+|:----------------|:-----|:-------------|
+| Phùng Gia Khánh |      |              |
+| Trần Chí Minh   |      |              |
+| Trần Minh Phú   |      |              |
+| Đinh Khải Hưng  |      |              |
+| Khúc Nhật Minh  |      |              |
 
 {{< pagebreak >}}
 
-# Appendix {.unnumbered}
+# Individual reflections - 0.5 page each {.unnumbered}
 
-<!-- At most 1 page. -->
+## Phùng Gia Khánh {.unnumbered}
+
+## Trần Chí Minh {.unnumbered}
+
+## Trần Minh Phú {.unnumbered}
+
+## Đinh Khải Hưng {.unnumbered}
+
+## Khúc Nhật Minh {.unnumbered}
+
+{{< pagebreak >}}
+
+# References - 1 page {.unnumbered}
+
+- [Ethnologue. (2025).]{#ethnologue-2025} [*Number of native speakers of the most spoken languages worldwide in 2025*](https://de.statista.com/statistik/daten/studie/674488/umfrage/sprachen-weltweit-mit-den-meisten-muttersprachlern) [Data set]. Statista.
+- [FronkonGames. (2024).]{#fronkongames-2024} [*Steam games dataset*](https://huggingface.co/datasets/FronkonGames/steam-games-dataset/tree/aefdeb1ff1a739b92ac5338682cc2610a0328505) (Version aefdeb1) [Data set]. Hugging Face.
+- [FronkonGames. (2026).]{#fronkongames-2026} [*Steam games dataset*](https://huggingface.co/datasets/FronkonGames/steam-games-dataset/tree/52ba62abfa707a2fa31f4d147c2777a9d9fbd2da) (Version 52ba62a) [Data set]. Hugging Face.
+- [Kontus, K. (2021, August 2).]{#kontus-2021} [*How to estimate Steam video game sales in 2021?*](https://gamedeveloper.com/business/how-to-estimate-steam-video-game-sales-in-2021-) Game Developer.
+- [Valve. (2026).]{#valve-2026} [*Steam Hardware & Software Survey: November 2026*](https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam). Retrieved December 20, 2026.
+
+{{< pagebreak >}}
+
+# Appendix - 1 page {.unnumbered}
+
+| Columns kept | Reason |
+|:-----------------|:---------------------------------|
+| AppID, Name | Identify each game and match it between the two snapshots. |
+| Positive, Negative | Add up to the number of reviews, which measures reach. |
+| Supported languages | Shows whether a game has Simplified Chinese and how many other languages it has. |
+| Release date, Price, Tags | Give the age, price and genre of a game, which also affect how many reviews it gets. |
+| Discount | Gives back the normal price of games that were on sale. |
+| Genres, Developers | Help find and remove Early Access games and games made for China first. |
+
+: Columns kept and the reasons {#tbl-kept}
+
+| Columns dropped | Reason |
+|:-----------------|:---------------------------------|
+| Estimated owners | Only a wide range (e.g. 0 - 20000), so the number of reviews is more exact. |
+| Recommendations | Close to the number of reviews, which Positive and Negative already give. |
+| User score, Metacritic score, Score rank | Measure how much people like a game, while the project studies how many people it reaches. |
+| Peak CCU, Achievements, four playtime columns | Describe what players do after they get the game. |
+| Full audio languages | Only covers voices, so it misses games with Chinese text but no Chinese voices. |
+| Publishers | A foreign game can have a Chinese publisher, so Developers is used to find games made in China. |
+| Categories, Required age, DLC count, Windows, Mac, Linux, Notes | Games are compared only by age, price, genre and number of languages. |
+| About the game, Reviews, Header image, Website, Support url, Support email, Metacritic url, Screenshots, Movies | Text, links or media, which the analysis does not use. |
+
+: Columns dropped and the reasons {#tbl-dropped}
