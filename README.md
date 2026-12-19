@@ -46,7 +46,7 @@ _quarto.yml                            settings to build the report
 - [Git](https://git-scm.com) with [Git LFS](https://git-lfs.com) (the Windows installer of Git already includes Git LFS)
 - Python 3.12 or 3.13
 - [VS Code](https://code.visualstudio.com) with the Python and Jupyter extensions
-- [Quarto](https://quarto.org), to build the report
+- [Quarto](https://quarto.org) to build the report
 
 **Steps**
 1. Open a terminal (VS Code: *Terminal → New Terminal*).
