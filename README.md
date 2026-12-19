@@ -37,6 +37,7 @@ outputs/tables/                        stage 3: output tables as csv (read back 
 outputs/eda/                           stage 4: EDA tables and figures
 outputs/results/                       stage 5: result tables and figures
 report/                                report, reflections, slides
+_quarto.yml                            settings to build the report
 ```
 
 - `data/` = input only; `outputs/` = everything the notebook writes → Run All writes it again.
@@ -45,6 +46,7 @@ report/                                report, reflections, slides
 - [Git](https://git-scm.com) with [Git LFS](https://git-lfs.com) (the Windows installer of Git already includes Git LFS)
 - Python 3.12 or 3.13
 - [VS Code](https://code.visualstudio.com) with the Python and Jupyter extensions
+- [Quarto](https://quarto.org), to build the report
 
 **Steps**
 1. Open a terminal (VS Code: *Terminal → New Terminal*).
@@ -55,6 +57,7 @@ report/                                report, reflections, slides
 6. In VS Code: *File → Open Folder* → choose `DS-Programming-Final-Project-Chinese-Steam`, then open `scripts/steam_chinese_analysis.ipynb`.
 7. *Select Kernel* (top right) → choose the Python used in step 5.
 8. Click *Run All*.
+9. Build the report: in the terminal, in the project folder, run `quarto render`. The result is `report/report.pdf`.
 
 Or, after step 5, run the whole notebook in one command: `jupyter nbconvert --to notebook --execute --inplace scripts/steam_chinese_analysis.ipynb`
 

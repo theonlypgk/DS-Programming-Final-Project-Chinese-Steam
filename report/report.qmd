@@ -1,0 +1,178 @@
+---
+title: "Simplified Chinese support and reach on Steam"
+subtitle: "DATA2010 Data Science Programming, final project"
+author: "Khánh, Hưng, Phú, Chí Minh, Khúc"   # replace with the full names
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 2.5cm
+      y: 2.5cm
+    mainfont: "Times New Roman"
+    fontsize: 12pt
+    number-sections: true
+    toc: false
+execute:
+  echo: false      # hide the code in the PDF
+  warning: false
+jupyter: python3
+---
+
+<!--
+HOW TO BUILD THE PDF
+  Run in the project folder:  quarto render
+  The result is report/report.pdf.
+
+HOW TO WRITE
+  Text between these arrows is a note and does not appear in the PDF.
+  Write normal Markdown under each heading.
+  Never type a result by hand. Compute it in a code cell and insert it in the text (see section 1.1).
+
+LENGTH: sections 1 to 6 together have at most 10 pages, including figures and tables.
+-->
+
+```{python}
+# Read the tables saved by the notebook, so that every number in the report comes from the code.
+import pandas as pd
+
+games_clean = pd.read_csv("../outputs/tables/pcd_games_clean.csv")
+sq2_panel = pd.read_csv("../outputs/tables/pcd_sq2_panel.csv")
+
+# Compute the numbers used in the text.
+n_games = len(games_clean)
+share_zh = games_clean["has_zh"].mean()
+n_panel = len(sq2_panel)
+n_added = sq2_panel["added_zh"].sum()
+```
+
+**GitHub repository:** <https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam>
+
+# Introduction
+
+<!-- About 1.5 pages. -->
+
+## Dataset
+
+<!-- Source, size, variables, license and known problems. Example of numbers inserted by code: -->
+
+After cleaning, `{python} f"{n_games:,}"` games are left for SQ1, and `{python} f"{share_zh:.0%}"` of them have Simplified Chinese. For SQ2, `{python} f"{n_panel:,}"` games are followed from January 2024 to June 2026, and `{python} f"{n_added:,}"` of them added Simplified Chinese.
+
+## Motivation
+
+<!-- Why the question matters to a game studio. -->
+
+## Research questions
+
+<!-- Main question, SQ1, SQ2, SQ3. -->
+
+# SQ1: How much larger is the reach of games with Simplified Chinese, and in which genres?
+
+<!-- About 2.5 pages. -->
+
+## Introduction
+
+<!-- Why this question matters and which columns it uses. -->
+
+## Approach
+
+<!-- What is compared with what, which model is used, and why these charts were chosen. -->
+
+## Analysis
+
+<!-- Example of a table made by code. Write @tbl-genre or @fig-sq1 in the text to link to a table or figure. -->
+
+```{python}
+#| label: tbl-genre
+#| tbl-cap: "Games with Simplified Chinese, by genre"
+by_genre = games_clean.groupby("genre_group")["has_zh"].agg(["size", "sum", "mean"]).reset_index()
+by_genre.columns = ["Genre", "Games", "With Chinese", "Share"]
+by_genre["Games"] = by_genre["Games"].map("{:,}".format)
+by_genre["With Chinese"] = by_genre["With Chinese"].map("{:,}".format)
+by_genre["Share"] = by_genre["Share"].map("{:.0%}".format)
+by_genre.style.hide(axis="index")
+```
+
+<!-- Example of a figure saved by the notebook. -->
+
+![Median reviews per game with and without Simplified Chinese, by genre](../outputs/eda/4_1_4_reviews_with_vs_without_chinese.png){#fig-sq1 width=90%}
+
+## Discussion
+
+<!-- What the result means for a studio, and its limitations. -->
+
+# SQ2: Does adding Simplified Chinese after launch still increase reach, and in which genres?
+
+<!-- About 2.5 pages. -->
+
+## Introduction
+
+## Approach
+
+## Analysis
+
+![Median growth of reviews from January 2024 to June 2026, by number of other languages added](../outputs/eda/4_2_2_review_growth_by_language_added.png){#fig-sq2 width=85%}
+
+## Discussion
+
+# SQ3: For each genre, translate at launch, later, or not a priority?
+
+<!-- About 1.5 pages. -->
+
+## Introduction
+
+## Approach
+
+## Analysis
+
+## Discussion
+
+# Conclusion
+
+<!-- About 1 page. Answer the main question and give the recommendations. -->
+
+# Life cycle reflection
+
+<!-- About 1 page. Cover all 7 steps of the Data Science Life Cycle. -->
+
+{{< pagebreak >}}
+
+# Team contribution {.unnumbered}
+
+<!-- Not counted in the 10 pages. At most 1 page. -->
+
+| Member    | Role | Contribution |
+|:----------|:-----|:-------------|
+| Khánh     |      |              |
+| Hưng      |      |              |
+| Phú       |      |              |
+| Chí Minh  |      |              |
+| Khúc      |      |              |
+
+{{< pagebreak >}}
+
+# Individual reflections {.unnumbered}
+
+<!-- Each member writes their own: at most 250 words, "I", covering role, contribution,
+     challenges, what was learned, and what could be done better. -->
+
+## Khánh {.unnumbered}
+
+## Hưng {.unnumbered}
+
+## Phú {.unnumbered}
+
+## Chí Minh {.unnumbered}
+
+## Khúc {.unnumbered}
+
+{{< pagebreak >}}
+
+# References {.unnumbered}
+
+<!-- At most 1 page. -->
+
+{{< pagebreak >}}
+
+# Appendix {.unnumbered}
+
+<!-- At most 1 page. -->

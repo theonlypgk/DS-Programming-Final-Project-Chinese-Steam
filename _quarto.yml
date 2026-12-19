@@ -1,0 +1,5 @@
+# Lets the report use the figures in outputs/. Build the report with: quarto render
+project:
+  type: default
+  render:
+    - report/report.qmd
