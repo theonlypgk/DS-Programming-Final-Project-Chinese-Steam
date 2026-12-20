@@ -277,3 +277,20 @@ The table shows the reviews per month of a game with Chinese when a similar game
 - Games with Chinese get about twice as many reviews per month. The gain is largest in Casual and Strategy and smallest in Action.
 - Racing, Sports and Massively Multiplayer have no clear result, because each has fewer than 1,000 games and a few popular ones can change it. In Racing, for example, the gain falls from 39% to 19% without the 10 most popular games with Chinese.
 
+### 5.2 SQ2: Does adding Simplified Chinese after launch still increase reach, and in which genres?
+
+**Method.** Games that had no Chinese in January 2024 and added it by June 2026 are compared with similar games that did not add it. Only the new reviews between the two dates count, so 2,422 games without any new review are left out (2 of them added Chinese).
+
+The table shows the new reviews per month by number of other languages added, when a similar game that added no language gets 10.
+
+| Other languages added | With Chinese | Without Chinese |
+|---|---:|---:|
+| 0 | 16 | 10 |
+| 1-4 | **24** | 17 |
+| 5 or more | 23 | 23 |
+
+**Result**
+- A late translation may still help: games that added Chinese get **33% more** new reviews per month than similar ones (about 13 vs 10).
+- Chinese with 1-4 other languages looks like the most efficient choice. It goes with more reviews than Chinese alone (24 vs 16) or the same number of languages without Chinese (24 vs 17), while 5 or more bring no further gain.
+- No genre has a firm answer, because too few games in each added Chinese. The genre results are therefore only used together with SQ1 in 5.3.
+
