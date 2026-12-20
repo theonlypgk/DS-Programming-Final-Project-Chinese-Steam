@@ -173,3 +173,45 @@ Both snapshots are cleaned in the same way. Otherwise, a difference between 2024
 | 10 | Counter-Strike | Action | 2000 | <=2017 | 9.95 | $5-10 | 5 | 5-9 | 1 | 250245 | 307.8 | 813.033406 |
 | 20 | Team Fortress Classic | Action | 1999 | <=2017 | 4.96 | <$5 | 6 | 5-9 | 1 | 8738 | 326.9 | 26.733136 |
 | 30 | Day of Defeat | Action | 2003 | <=2017 | 4.96 | <$5 | 4 | 1-4 | 0 | 7102 | 277.8 | 25.561373 |
+
+### 3.2 Build the SQ2 panel
+
+Most games keep collecting reviews over time with or without Chinese, so growth alone does not show that Chinese helped. We therefore follow the same games from 2024 to 2026, and compare the games that added Simplified Chinese with the games that did not.
+
+1. We start with the cleaned 2024 games that had no Chinese yet, because only these games can add it.
+2. We find the same games in the 2026 snapshot. Their price, genre, year and number of languages are taken from 2024, because we want to describe each game before it added Chinese.
+3. We remove games that list 100 or more languages in 2026, because they most likely ticked every language on Steam without translating (3.1). We also remove games with 0 reviews in 2026: they had at least 10 in 2024, so they were most likely taken off Steam.
+4. We compare the language lists of the two years to see which languages each game added. Studios often add Chinese together with other languages, so we also count those. This lets SQ2 compare games that added a similar number of languages.
+5. We compute the growth of each game in percent, because 100 new reviews are a lot for a small game and almost nothing for a game with a million reviews.
+6. We also compute the new reviews per month between the two dates, because the reviews a game already had in 2024 cannot come from a language it added later.
+
+**Result:** `pcd_sq2_panel`, with 22,597 games, of which 321 added Simplified Chinese.
+
+**Data dictionary**
+
+| Column | Description |
+|---|---|
+| `app_id` | Steam application id |
+| `name` | game title |
+| `genre_group` | Steam genre (as in `pcd_games_clean`) |
+| `year_band` | release-year range |
+| `price_tier` | list-price range in 2024 |
+| `n_other_langs_bin` | range of other languages in 2024 |
+| `reviews_before_add_chinese` | reviews on 2024-01-11, when no game in this table had Chinese |
+| `reviews_after_add_chinese` | reviews on 2026-06-20 (same date for games that did not add Chinese) |
+| `growth` | (reviews_after_add_chinese - reviews_before_add_chinese) / reviews_before_add_chinese |
+| `new_reviews_per_month` | (reviews_after_add_chinese - reviews_before_add_chinese) / 29.3 months |
+| `added_zh` | 1 = added Simplified Chinese between the two snapshots, 0 = did not |
+| `n_other_langs_added_bin` | number of other languages added between the two snapshots: 0, 1-4, 5-9, 10+ |
+
+**First 3 rows**
+
+| app_id | name | genre_group | year_band | price_tier | n_other_langs_bin | reviews_before_add_chinese | reviews_after_add_chinese | growth | new_reviews_per_month | added_zh | n_other_langs_added_bin |
+|---:|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 30 | Day of Defeat | Action | <=2017 | <$5 | 1-4 | 5745 | 7102 | 0.236205 | 46.324822 | 0 | 0 |
+| 50 | Half-Life: Opposing Force | Action | <=2017 | <$5 | 1-4 | 15051 | 25561 | 0.698292 | 358.786944 | 0 | 0 |
+| 130 | Half-Life: Blue Shift | Action | <=2017 | <$5 | 1-4 | 11221 | 18794 | 0.674895 | 258.524598 | 0 | 0 |
+
+### 3.3 Save the tables
+
+Both tables are saved in `outputs/tables/` as csv, so that sections 4 and 5 can start from them without cleaning the raw data again.
