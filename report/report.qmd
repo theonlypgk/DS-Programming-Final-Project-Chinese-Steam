@@ -31,7 +31,7 @@ def show(table, first):
     """Show a table of the notebook in the report, with the name of its first column."""
     lines = ["| " + " | ".join([first, *table.columns]) + " |", "|:---|" + "---:|" * len(table.columns)]
     for name, *values in table.itertuples():
-        lines.append("| " + " | ".join([name, *(f"{value:,.2f}" if 0 < value < 1 else f"{value:,}" for value in values)]) + " |")
+        lines.append("| " + " | ".join([name, *(value if isinstance(value, str) else f"{value:,.2f}" if 0 < value < 1 else f"{value:,}" for value in values)]) + " |")
     return Markdown("\n".join(lines))
 ```
 
@@ -52,11 +52,19 @@ def show(table, first):
 
 **Main question:** should a Steam game support Simplified Chinese, for which genres, and when?
 
+::: {}
+```{=typst}
+// Lines between the rows and columns, as in the table of the cleaning steps.
+#set table(stroke: 0.5pt + gray, inset: (x: 3pt, y: 5pt))
+#set par(justify: false)
+```
+
 | | Question |
-|:---|:------------------------------|
+|:--|:--------------------------------------------|
 | SQ1 | How much larger is the reach of games with Simplified Chinese, and in which genres? |
 | SQ2 | Does adding Simplified Chinese after launch still increase reach, and in which genres? |
 | SQ3 | For each genre: translate at launch, later, or not a priority? |
+:::
 
 ## Dataset
 
@@ -71,7 +79,7 @@ def show(table, first):
 - The raw dataset does not say how many players a game has or when it added Simplified Chinese. Reach is therefore measured by the number of reviews, and a game that had no Chinese in 2024 but has Simplified Chinese in 2026 is counted as having added it.
 - 11 columns are kept and the other 29 are dropped, for the reasons in @tbl-kept and @tbl-dropped.
 - About a third of the games were on sale on the day of the 2026 snapshot, so their normal price is calculated from the discount (e.g. Hades at \$7.49 with 70% off normally costs about \$25).
-- Each game gets one genre, the tag with the most player votes among Action, Adventure, Casual, Massively Multiplayer, RPG, Racing, Simulation, Sports and Strategy.
+- Each game gets one genre, the tag with the most player votes among Action, Adventure, Casual, Massively Multiplayer (MM), RPG, Racing, Simulation, Sports and Strategy.
 - Price, release year and number of other languages are put into ranges, so that each game has enough similar games to be compared with.
 
 ### Understanding the data
@@ -129,11 +137,16 @@ Games that cannot be compared fairly are removed in seven steps (@tbl-cleaning).
 - Reviews per month are used, because older games had more time to collect reviews.
 - The log of reviews per month is used to reduce the effect of the most popular games, because a few games with millions of reviews would otherwise decide the result.
 - One model is trained for all genres and one per genre, because SQ1 asks about both.
-- We used the 80/20 train/test split strategy, with 80% of the games to train the models and 20% to test them on games they have never seen.
+- An 80/20 train/test split is used, so that the models are tested on games they have never seen.
+
+#### Model evaluation {.unnumbered}
+
+- R2 shows how much of the difference between games a model explains, from 0 to 1.
+- A model is accepted when its R2 is similar on the training and the test games, rather than when it is high, because a much lower test R2 means it only memorised the training games.
 
 #### Decision rule {.unnumbered}
 
-- Other games would give a slightly different result, because a few very popular games can pull it up or down, so each result comes with its lowest and highest value (95% interval).
+- Other games would give a slightly different result, because a few very popular games can pull it up or down, so each result comes with its lowest and highest value.
 - Each genre is then judged by its lowest value, because a small genre can look too good:
   - If it is above 20%, the genre is "yes", because the gain is over 20% even in the lowest case.
   - If it is 20% or below, the genre is "not sure", because the gain could be small or zero.
@@ -145,36 +158,22 @@ Games that cannot be compared fairly are removed in seven steps (@tbl-cleaning).
 
 ## Analysis and discussion
 
-### All genres
+### Model evaluation
 
-#### a. Model evaluation {.unnumbered}
+::: {layout="[50,50]" layout-valign="top"}
 
-::: {layout="[53,47]" layout-valign="top"}
+![Predicted vs real, all genres](../outputs/results/5_1_3_predicted_vs_real_total.png){#fig-sq1-test}
 
-:::: {}
-`#set table(inset: 4pt)`{=typst}
-
-```{python}
-#| label: tbl-sq1-test
-#| tbl-cap: "Test of the model for all genres"
-table = pd.read_csv(RESULTS + "sq1_test_all_genres.csv", index_col=0)
-table.columns = ["Games", "R2, train", "R2, test"]
-show(table, "Genre")
-```
-
-![Predicted vs real reviews, all genres](../outputs/results/5_1_3_predicted_vs_real_total.png){#fig-sq1-test}
-::::
-
-:::: {}
-**Observation:**
-
-- The predicted and the real reviews rise together from group 1 to group 9, and R2 is 0.32 on both the training and the test games. Therefore, a developer can also use the model for a new game.
-- However, genre, year, price and languages explain only a third of the difference between games. The rest may come from quality, marketing or a streamer, so the most popular games are underestimated (15.8 vs 21.3). Therefore, a translation cannot replace a game that people want to play.
-::::
+![Predicted vs real, by genre](../outputs/results/5_1_3_predicted_vs_real_per_genre.png){#fig-sq1-test-genre}
 
 :::
 
-#### b. Extra reviews with Chinese {.unnumbered}
+**Observation:**
+
+- The model fits new games as well as those it learned from, as R2 is 0.32 on both (@tbl-sq1-test-genre).
+- MM and Sports fail this check, because their R2 drops on the test games (0.42 to 0.09 and 0.32 to 0.13). Players may pick these games for their friends or an official licence, which the data does not show.
+
+### All genres
 
 ::: {layout="[53,47]" layout-valign="top"}
 
@@ -191,31 +190,17 @@ show(table, "")
 ::::
 
 :::: {}
-**Observation:** Games with Chinese get 101% more reviews per month than similar games without it (about 20 vs 10), and at least 91.5% more in the lowest case. Therefore, a publisher has a good reason to plan Chinese for a new game.
-::::
-
-:::
-
-### Per genre
-
-#### a. Model evaluation {.unnumbered}
-
-::: {layout="[53,47]" layout-valign="top"}
-
-:::: {}
-![Predicted vs real reviews, by genre](../outputs/results/5_1_3_predicted_vs_real_per_genre.png){#fig-sq1-test-genre}
-::::
-
-:::: {}
 **Observation:**
 
-- In seven genres, the predictions are within about 10% of the real reviews, and R2 falls by at most 0.03 (@tbl-sq1-test-genre). Therefore, the model also works there.
-- However, the predictions are too low in Massively Multiplayer (MM) (6.75 vs 7.96) and Sports (1.59 vs 1.99), possibly because players want official licences or play with friends. Therefore, reach may depend on more than language.
+- Chinese goes with twice the reviews: similar games get about 20 per month with it vs 10 without it (+101%).
+- Since the gain is still 91.5% in the lowest case, a publisher has a good reason to plan Chinese for a new game.
 ::::
 
 :::
 
-#### b. Extra reviews with Chinese {.unnumbered}
+`#v(-6pt)`{=typst}
+
+### Per genre
 
 ::: {layout="[53,47]" layout-valign="top"}
 
@@ -226,11 +211,13 @@ show(table, "")
 :::: {}
 **Observation:**
 
-- Casual, Strategy, RPG, Simulation and Adventure gain 108% to 151%, and at least 84% in the lowest case. Therefore, their developers have a strong reason to support Chinese.
-- However, Action gains only 45%, possibly because it needs less reading. MM, Sports and Racing are uncertain, because their black lines (lowest to highest) cross the 20% line. Therefore, developers should also look at how their game is played.
+- Five genres gain the most, from 108% in Adventure to 151% in Casual. For their developers, this is a strong reason to support Chinese.
+- Action gains only 45%, possibly because it needs less reading. In MM, Sports and Racing, the black lines cross 20%, which leaves their gain uncertain.
 ::::
 
 :::
+
+`#v(-6pt)`{=typst}
 
 ### Robustness check
 
@@ -249,31 +236,182 @@ show(table, "Genre")
 ::::
 
 :::: {}
-**Observation:** With six ranges, the result for all genres falls from 101% to 89%, and Action falls from 45% to 31%, with a lowest value (18%) below the 20% limit. This suggests Chinese still goes with almost twice the reviews, but part of the gain belongs to other languages. Therefore, developers should plan Chinese together with other languages their players speak.
+**Observation:**
+
+- Part of the gain may belong to other languages, because the result for all genres falls from 101% to 89% with six ranges.
+- Only Action loses its "yes": its gain drops from 45% to 31%, with a lowest value (18%) under the 20% limit.
 ::::
 
 :::
 
+`#v(-6pt)`{=typst}
+
 ## Conclusion
 
 - Games with Simplified Chinese get about twice as many reviews per month as similar games without it (+101%, about 20 vs 10).
-- The gain is clear in six genres. It is largest in Casual (151%) and smallest in Action (45%). However, the gain is not sure in Racing, Sports and Massively Multiplayer, because their lowest values are below 0%. These genres have fewer than 1,000 games each, so a few popular games can change their results.
+- The gain holds in five genres and is largest in Casual (151%). Action also gains (45%), but it falls below the 20% limit with six ranges. The gain is not sure in Racing, Sports and MM, because their lowest values are below 0%. They have fewer than 1,000 games each, so a few games can change the result.
 - The data also has no marketing budget, studio size or game quality, so games with Chinese may also be better funded or better made. Therefore, the result shows that Chinese goes with more reviews, but it cannot show that Chinese causes them.
-
-```{=typst}
-// Start this section right under SQ1 instead of on a new page.
-#show heading: set block(sticky: false)
-```
 
 # SQ2: Does adding Simplified Chinese after launch still increase reach, and in which genres? - 2.5 pages
 
 ## Introduction
 
+- This question compares games that added Simplified Chinese after January 2024 with similar games that did not to find the % of extra new reviews, the best number of languages to add with it, and the genres that gain.
+- The comparison uses 20,175 games that had no Chinese in January 2024 and still got new reviews by June 2026. Only 319 of them added Chinese, so the results should be used as a hint rather than generalized to every game.
+
 ## Approach
 
-## Analysis
+#### Model choice {.unnumbered}
 
-## Discussion
+- In the initial data analysis, the median game that added only Chinese grew by 59% vs 18% for games that added no language. However, two other things also bring new reviews:
+  - Other languages: 275 of the 321 games that added Chinese added other languages too. Games that added 1-4 languages without Chinese also grew by 43%.
+  - Popularity: games that already had many reviews usually keep getting more.
+- Therefore, linear regression is used again, but this time it is used to compare games that added Chinese to games that did not. Besides the genre, year, price and number of languages of SQ1, the games also have a similar number of reviews in January 2024 and of added languages.
+
+#### Model training {.unnumbered}
+
+- New reviews per month since January 2024 are used, because older ones came before Chinese.
+- The log and the 80/20 train/test split are the same as in SQ1.
+- Three types of models are trained:
+  - One for all genres, to find how many extra new reviews go with adding Chinese.
+  - One for the number of languages added, to find how many to add together with Chinese.
+  - One per genre, to find which genres gain. Racing (8 games that added Chinese), Sports (5) and Massively Multiplayer (1) are left out.
+- Because 30 is a common minimum for a group, only the six genres with at least 30 games that added Chinese get their own model ([Wilson VanVoorhis & Morgan, 2007](#vanvoorhis-2007)).
+
+#### Model evaluation {.unnumbered}
+
+- The models are evaluated as in SQ1, by checking whether R2 is similar on both sets of games.
+
+#### Decision rule {.unnumbered}
+
+- Each genre is judged by its lowest value, as in SQ1. However, the limit is 0% rather than 20%, because this question asks whether there is any gain, rather than whether it covers the cost:
+  - If the lowest value is above 0%, the genre is "yes".
+  - If it is 0% or below, the genre is "not sure".
+
+#### Robustness check {.unnumbered}
+
+- The models are trained again on all games later, instead of only the training games, to check whether the result depends on the random split, because few games per genre added Chinese.
+
+## Analysis and discussion
+
+### Model evaluation
+
+::: {layout="[50,50]" layout-valign="top"}
+
+![Predicted vs real, all genres](../outputs/results/5_2_3_predicted_vs_real_total.png){#fig-sq2-test}
+
+![Predicted vs real, by genre](../outputs/results/5_2_3_predicted_vs_real_per_genre.png){#fig-sq2-test-genre}
+
+:::
+
+**Observation:**
+
+- As in SQ1, the model fits new games: R2 is 0.70 on training and 0.68 on test games (@tbl-sq2-test-genre).
+- Popular games usually stay popular, and this model knows how many reviews each game had in 2024. This explains why its R2 is much higher than in SQ1 (0.32).
+
+### All genres
+
+::: {layout="[53,47]" layout-valign="top"}
+
+:::: {}
+`#set table(inset: (x: 6pt, y: 4pt))`{=typst}
+
+```{python}
+#| label: tbl-sq2-all
+#| tbl-cap: "Extra new reviews, all genres"
+table = pd.read_csv(RESULTS + "sq2_all_genres.csv", index_col=0).iloc[:, 2:].T
+table.index = ["Extra new reviews (%)", "Lowest (%)", "Highest (%)"]
+show(table, "")
+```
+::::
+
+:::: {}
+**Observation:**
+
+- A late translation may still help: games that added Chinese get 33% more new reviews than similar ones (13 vs 10).
+- Compared with the 101% in SQ1, however, the gain is much smaller, possibly because attention peaks at the release.
+::::
+
+:::
+
+`#v(-6pt)`{=typst}
+
+### Number of languages added
+
+::: {layout="[53,47]" layout-valign="top"}
+
+:::: {}
+![New reviews, by languages added](../outputs/results/5_2_4_new_reviews_by_languages_added.png){#fig-sq2-languages}
+::::
+
+:::: {}
+**Observation:**
+
+- Even a small update should include Chinese. Games get 16 vs 10 new reviews when it is added alone, and 24 vs 17 with 1-4 other languages.
+- Adding 5 or more costs more but brings no more reviews (23 vs 24), so 1-4 looks like the most efficient choice.
+::::
+
+:::
+
+`#v(-6pt)`{=typst}
+
+### Per genre
+
+::: {layout="[53,47]" layout-valign="top"}
+
+:::: {}
+![Extra new reviews, by genre](../outputs/results/5_2_4_more_reviews_after_adding_chinese_by_genre.png){#fig-sq2-genre}
+::::
+
+:::: {}
+**Observation:**
+
+- Adventure (+58%) is the only genre that stays above 0% in the lowest case. The black lines of the other five cross 0%, so their gain is not sure.
+- The -26% of Simulation does not mean that its players avoid Chinese, because it becomes +8% without the games that added 5 or more other languages.
+::::
+
+:::
+
+`#v(-6pt)`{=typst}
+
+### Robustness check
+
+::: {layout="[53,47]" layout-valign="top"}
+
+:::: {}
+`#set table(inset: (x: 6pt, y: 4pt))`{=typst}
+
+```{python}
+#| label: tbl-sq2-robust
+#| tbl-cap: "Lowest value (%), training vs all"
+table = pd.read_csv(RESULTS + "sq2_robustness_check.csv", index_col=0).sort_values("training games", ascending=False)
+table.columns = ["Training games", "All games"]
+show(table, "Genre")
+```
+::::
+
+:::: {}
+**Observation:**
+
+- The overall gain holds whichever games are used, as its lowest value stays at about 10% (9.6% vs 10.8%).
+- By genre, the answer changes: Adventure falls below 0% (5.1% to -2.0%) while RPG rises above it (-7.1% to 8.9%). Developers should therefore not decide by genre alone.
+::::
+
+:::
+
+`#v(-6pt)`{=typst}
+
+## Conclusion
+
+- Adding Simplified Chinese after launch still goes with more reach. These games get 33% more new reviews per month than similar games that did not add it (about 13 vs 10), but this is less than the 101% of games that already have Chinese.
+- The most efficient choice is to add Chinese with 1-4 other languages (24 new reviews vs 10 for a similar game that added none), because 5 or more cost more but bring no more reviews (23).
+- No genre has a firm answer, because too few games added Chinese. Adventure and RPG look the most promising, but each passes the 0% limit in only one of the two checks.
+- The data also does not show updates, sales or promotion, so a game that added Chinese may have grown for these reasons too. Therefore, the result shows that a late translation goes with more reviews, but it cannot show that Chinese causes them.
+
+```{=typst}
+// Start this section right under SQ2 instead of on a new page.
+#show heading: set block(sticky: false)
+```
 
 # SQ3: For each genre, translate at launch, later, or not a priority? - 1.5 pages
 
@@ -324,6 +462,7 @@ show(table, "Genre")
 - [FronkonGames. (2026).]{#fronkongames-2026} [*Steam games dataset*](https://huggingface.co/datasets/FronkonGames/steam-games-dataset/tree/52ba62abfa707a2fa31f4d147c2777a9d9fbd2da) (Version 52ba62a) [Data set]. Hugging Face.
 - [Kontus, K. (2021, August 2).]{#kontus-2021} [*How to estimate Steam video game sales in 2021?*](https://gamedeveloper.com/business/how-to-estimate-steam-video-game-sales-in-2021-) Game Developer.
 - [Valve. (2026).]{#valve-2026} [*Steam Hardware & Software Survey: November 2026*](https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam). Retrieved December 20, 2026.
+- [Wilson VanVoorhis, C. R., & Morgan, B. L. (2007).]{#vanvoorhis-2007} [*Understanding power and rules of thumb for determining sample sizes*](https://doi.org/10.20982/tqmp.03.2.p043). Tutorials in Quantitative Methods for Psychology, *3*(2), 43-50.
 
 {{< pagebreak >}}
 
@@ -362,10 +501,28 @@ show(table, "Genre")
 
 : Columns dropped and the reasons {#tbl-dropped}
 
+::: {layout="[54,46]" layout-valign="top"}
+
+:::: {}
 ```{python}
 #| label: tbl-sq1-test-genre
-#| tbl-cap: "Test of the SQ1 model of each genre"
-table = pd.read_csv(RESULTS + "sq1_test_per_genre.csv", index_col=0)
-table.columns = ["Test games", "R2, training", "R2, test"]
+#| tbl-cap: "Test of the SQ1 models"
+table = pd.concat([pd.read_csv(RESULTS + f"sq1_test_{name}.csv", index_col=0) for name in ["all_genres", "per_genre"]])
+table = table.rename(index={"All games": "All genres", "Massively Multiplayer": "MM"})
+table.columns = ["Games", "R2, train", "R2, test"]
 show(table, "Genre")
 ```
+::::
+
+:::: {}
+```{python}
+#| label: tbl-sq2-test-genre
+#| tbl-cap: "Test of the SQ2 models"
+table = pd.concat([pd.read_csv(RESULTS + f"sq2_test_{name}.csv", index_col=0) for name in ["all_genres", "per_genre"]])
+table = table.rename(index={"All games": "All genres", "Massively Multiplayer": "MM"})
+table.columns = ["Games", "R2, train", "R2, test"]
+show(table, "Genre")
+```
+::::
+
+:::
