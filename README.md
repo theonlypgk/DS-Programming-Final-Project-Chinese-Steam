@@ -294,3 +294,37 @@ The table shows the new reviews per month by number of other languages added, wh
 - Chinese with 1-4 other languages looks like the most efficient choice. It goes with more reviews than Chinese alone (24 vs 16) or the same number of languages without Chinese (24 vs 17), while 5 or more bring no further gain.
 - No genre has a firm answer, because too few games in each added Chinese. The genre results are therefore only used together with SQ1 in 5.3.
 
+### 5.3 SQ3: For each genre, translate at launch, later, or not a priority?
+
+**Method.** The SQ1 and SQ2 results of each genre are put next to each other, and two rules give the advice:
+- **Worth adding:** the gain in SQ1 is above 20% even in the lowest case, so that a very small gain does not count.
+- **Launch better than later:** the lowest SQ1 value is also above the highest SQ2 value. If the two ranges overlap, adding Chinese later may also help.
+
+A genre is "not a priority" if even its highest SQ1 value is 20% or lower.
+
+The table shows the % of extra reviews per month of games that have Chinese (SQ1) and of games that added it later (SQ2).
+
+| Genre | SQ1: with Chinese | SQ2: added later | Advice |
+|---|---:|---:|---|
+| Casual | +151% | +21% | translate at launch |
+| Strategy | +136% | +11% | translate at launch |
+| Simulation | +117% | -26%* | translate at launch |
+| RPG | +123% | +71% | translate at launch, later may also help |
+| Adventure | +108% | +58% | translate at launch, later may also help |
+| Action | +45% | +29% | translate at launch, later may also help |
+| Racing, Sports, Massively Multiplayer | unclear | too few games | not enough data |
+
+\* The negative % comes from a few unusual games in a small comparison group, so it does not mean that players avoid games with Chinese.
+
+**Result**
+- In Casual, Strategy and Simulation, having Chinese from the launch is clearly ahead of adding it later.
+- In RPG, Adventure and Action, adding it later may come close, but these SQ2 numbers are based on few games and only show a direction.
+- No genre is "not a priority".
+
+### Answer to the main question
+
+- **Support:** a Steam game should support Simplified Chinese, best from the launch. Games with Chinese get about 20 reviews per month vs 10 for similar games without it (+101%), while games that added it later get about 13 (+33%, from +10% to +61%).
+- **Genres:** the launch is clearly better for Casual, Strategy and Simulation. Adding it later may also help in RPG, Adventure and Action, but too few games did this to confirm it. Racing, Sports and Massively Multiplayer have too few games to tell.
+- **Later translation:** a studio that cannot afford Chinese at launch can add it later, best with 1-4 other languages (about 24 new reviews per month vs 10 for a similar game that added none). With 5 or more the result is about the same (23), but every extra language costs money.
+- **Certainty:** the gain is not guaranteed and may depend on how much players have to read. Chinese goes with more reviews, but the data does not show updates, sales or promotion, so it cannot prove that Chinese is the cause.
+
