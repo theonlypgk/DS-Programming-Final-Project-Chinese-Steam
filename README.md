@@ -350,3 +350,19 @@ The working pilot is the notebook `scripts/steam_chinese_analysis.ipynb`: *Run A
 | Add the cost of a translation, e.g. from the number of words in the game. | A studio can see whether the extra reach is worth the price. |
 | Run SQ2 again when more games have added Chinese. | The results per genre become more certain. |
 
+---
+
+## Limitations
+
+Section numbers follow the notebook.
+
+| Section | Issue |
+|---|---|
+| 3.1.3 | Steam does not publish sales or the language of each player, so it is unknown how many of the reviews come from Chinese players. |
+| 3.1.4 | Chinese studios are found by their languages and developer names, so one with an English name and an English release (e.g. Black Myth: Wukong) is still counted as a translated game. |
+| 3.2.1 | With only two snapshots, the exact day a game added Chinese is unknown, so part of its growth may have come before the translation. |
+| 4.2.1 | Few games added Chinese after January 2024, so the SQ2 results are less certain than those of SQ1. |
+| 5.1.4 | Games with Chinese may also be better funded or better made, because the data has no marketing budget, studio size or game quality. The result therefore cannot show that Chinese causes the extra reviews. |
+| 5.2.4 | Part of the gain after adding Chinese may come from a big update, a sale or promotion at the same time, because the data does not show what else a studio did. |
+| 5.3 | The data has no translation costs, so a studio still has to compare the advice with the price of its own translation. |
+
