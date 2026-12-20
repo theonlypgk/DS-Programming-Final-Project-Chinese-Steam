@@ -328,3 +328,25 @@ The table shows the % of extra reviews per month of games that have Chinese (SQ1
 - **Later translation:** a studio that cannot afford Chinese at launch can add it later, best with 1-4 other languages (about 24 new reviews per month vs 10 for a similar game that added none). With 5 or more the result is about the same (23), but every extra language costs money.
 - **Certainty:** the gain is not guaranteed and may depend on how much players have to read. Chinese goes with more reviews, but the data does not show updates, sales or promotion, so it cannot prove that Chinese is the cause.
 
+## 6. Model deployment
+
+The working pilot is the notebook `scripts/steam_chinese_analysis.ipynb`: *Run All* goes from the raw data to the advice for each genre.
+
+### 6.1 Use of the results by a studio
+
+| Studio | Advice | Reason |
+|---|---|---|
+| New Casual, Strategy or Simulation game | Translate into Chinese before the launch. | Having Chinese from the launch is clearly ahead of adding it later (5.3). |
+| New RPG, Adventure or Action game | Plan Chinese for the launch, with a later translation as a second option. | Adding it later may also help, but too few games did this to confirm it (5.3). |
+| Released game without Chinese | Add Chinese together with 1-4 other languages. | This looks like the most efficient choice, although the gain is not guaranteed (5.2.4). |
+| Racing, Sports or Massively Multiplayer game | Do not decide from these results. | These genres have too few games for a clear answer (5.1.4). |
+
+### 6.2 Extensions of the project
+
+| Extension | Benefit |
+|---|---|
+| Save a new snapshot every month. | The month a game added Chinese becomes known, so its reviews before and after can be compared. |
+| Add the dates of big updates and sales. | Games that added Chinese can be compared with games that had a similar update or sale. |
+| Add the cost of a translation, e.g. from the number of words in the game. | A studio can see whether the extra reach is worth the price. |
+| Run SQ2 again when more games have added Chinese. | The results per genre become more certain. |
+
