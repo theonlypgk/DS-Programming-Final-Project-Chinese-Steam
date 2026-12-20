@@ -110,43 +110,59 @@ Both files are saved in `data/raw/`, because the online dataset keeps being upda
 
 ## 3. Data processing
 
-### 3.1 Clean the data
+### 3.1 Process the two snapshots
 
-Both snapshots are cleaned in the same way. Otherwise, a difference between 2024 and 2026 could come from our cleaning and not from the games.
+Both snapshots are processed in the same way, so that a difference between 2024 and 2026 comes from the games and not from the processing.
 
-**Problems in the raw data and how we fixed them**
+#### a) Data wrangling
 
-| Problem | Why it matters | What we did |
+The raw values are fixed first, because the next steps need correct names, prices, languages and tags.
+
+**Problems in the raw data**
+
+| Problem | Effect | Solution |
 |---|---|---|
-| Two column names in the 2026 file are stuck together (`DiscountDLC count`). | Every later column gets the wrong name. | We split the name back into two before reading the file. |
-| Steam had a sale when the 2026 snapshot was taken. | A $25 game at -70% looks like a $7 game. | We computed the normal price from the sale price and the discount. |
-| Language and tag cells contain leftovers of the store page, such as `[b]`. | "English[b][/b]" and "English" count as two languages. | We removed the leftovers. |
-| Steam renamed "Portuguese" to "Portuguese - Portugal". | Games look as if they added a new language after 2024. | We use the new name in both snapshots. |
-| 2,009 games in 2026 list 100 or more languages. | They most likely ticked every language on Steam without translating, so they would wrongly count as "with Chinese". | We removed them. The limit is 100 because very few games (74) list between 40 and 99. |
+| Two column names in the 2026 file are stuck together (`DiscountDLC count`). | Every later column gets the wrong name. | Split the name back into two before reading the file. |
+| Steam had a sale when the 2026 snapshot was taken. | A $25 game at -70% looks like a $7 game. | Compute the normal price from the sale price and the discount. |
+| Language and tag cells contain leftovers of the store page, such as `[b]`. | "English[b][/b]" and "English" count as two languages. | Remove the leftovers. |
+| Steam renamed "Portuguese" to "Portuguese - Portugal". | Games look as if they added a new language after 2024. | Use the new name in both snapshots. |
 
-**What we added to each game**
+**Columns added to each game**
 
 - **Reach:** the number of positive and negative reviews together.
 - **Simplified Chinese:** whether the game supports it.
-- **Genre:** Steam lets players vote for tags, so we take the most voted tag that is a genre. The genre names come from Steam's own labels. We kept the labels that appear on at least 2% of the games, and left out Indie, Early Access and Free to Play because they do not describe a type of gameplay.
-- **Price, release year and number of other languages:** each is cut into a few ranges, so that we can compare games that are similar in these three things.
+- **Genre:** the tag with the most player votes that is also a genre label of Steam. Only labels on at least 2% of the games are kept. Indie, Early Access and Free to Play are left out, because they do not describe a type of gameplay.
+- **Price, release year and number of other languages:** each is cut into a few ranges, so that similar games can be compared.
 
-**Which games we removed**
+#### b) Data cleaning
 
-| Step | Why | Games left in 2026 |
-|---|---|---:|
-| All games | | 125,855 |
-| Remove games made for China first | Chinese is their original language, so it is not a translation. | 121,228 |
-| Remove Early Access games | They are still unfinished. | 110,107 |
-| Keep games with 10 or more reviews | With fewer, two or three extra reviews already look like a big difference. | 50,160 |
-| Keep games at least 12 months old | Newer games have not had time to collect reviews. | 49,838 |
-| Keep games with a genre | Without one, we do not know which games to compare them with. | 48,371 |
-| Remove games that list 100 or more languages | This is most likely not a real translation. | 47,932 |
-| Remove games with only Traditional Chinese | They are neither "with" nor "without" Chinese: Chinese players can read them, but they have no Simplified Chinese. | 47,164 |
+Games that cannot be compared fairly are removed in seven steps.
 
-**How we found the games made for China first.** No column says where a game was made, so we use two rules. A game is removed if it has Chinese text but no English text, or if every developer has a name in Chinese characters. Japanese names also use Chinese characters, so a name that contains kana (letters only Japanese uses) does not count. We did not write a list of Chinese studios by hand, because we could not check it vs 125,000 games.
+| Step | Reason | Games left, 2024 | Games left, 2026 |
+|---|---|---:|---:|
+| All games | | 85,103 | 125,855 |
+| 1. Remove games made for China first | Chinese is their original language and not a translation. | 81,955 | 121,228 |
+| 2. Remove Early Access games | They are still unfinished. | 72,055 | 110,107 |
+| 3. Remove games with fewer than 10 reviews | Two or three extra reviews would already look like a big difference. | 36,707 | 50,160 |
+| 4. Remove games younger than 12 months | They have had little time to collect reviews. | 34,650 | 49,838 |
+| 5. Remove games without a genre | There is no group to compare them with. | 33,441 | 48,371 |
+| 6. Remove games that list 100 or more languages | They most likely ticked every language without translating. | 33,441 | 47,932 |
+| 7. Remove games with only Traditional Chinese | They have Chinese but no Simplified Chinese, so they fit neither side. | \<NA\> | 47,164 |
 
-**Very popular games stay in the data.** Some games have millions of reviews. These games are really that popular and the numbers are not errors, so we did not remove them or change their numbers. To stop them from distorting the results, we compare medians and not means.
+Step 7 shows \<NA\> for 2024, because it is not applied to that file. All 2024 games with any Chinese are removed later, when the SQ2 panel is built (3.2).
+
+**Rules for games made for China first (step 1)**
+- No column says where a game was made, so its languages and developer names are used instead.
+- A game is removed if it has Chinese text but no English text, or if every developer has a name in Chinese characters.
+- A name with kana (letters only Japanese uses) does not count, because Japanese names also use Chinese characters.
+- No list of Chinese studios is made by hand, because it could not be checked against 125,000 games.
+
+**Limit of 100 languages (step 6)**
+- The limit is 100, because very few games (74) list between 40 and 99 languages, while 2,009 games list 100 or more.
+
+**Very popular games**
+- Games with millions of reviews stay in the data, because they are really that popular and their numbers are not errors.
+- Medians are compared instead of means, so that these games do not distort the results.
 
 **Result:** `pcd_games_clean`, with 47,164 games, of which 14,739 support Simplified Chinese.
 
@@ -178,14 +194,14 @@ Both snapshots are cleaned in the same way. Otherwise, a difference between 2024
 
 ### 3.2 Build the SQ2 panel
 
-Most games keep collecting reviews over time with or without Chinese, so growth alone does not show that Chinese helped. We therefore follow the same games from 2024 to 2026, and compare the games that added Simplified Chinese with the games that did not.
+Most games keep collecting reviews with or without Chinese, so growth alone does not show that Chinese helped. The same games are therefore followed from 2024 to 2026, to compare those that added Simplified Chinese with those that did not.
 
-1. We start with the cleaned 2024 games that had no Chinese yet, because only these games can add it.
-2. We find the same games in the 2026 snapshot. Their price, genre, year and number of languages are taken from 2024, because we want to describe each game before it added Chinese.
-3. We remove games that list 100 or more languages in 2026, because they most likely ticked every language on Steam without translating (3.1). We also remove games with 0 reviews in 2026: they had at least 10 in 2024, so they were most likely taken off Steam.
-4. We compare the language lists of the two years to see which languages each game added. Studios often add Chinese together with other languages, so we also count those. This lets SQ2 compare games that added a similar number of languages.
-5. We compute the growth of each game in percent, because 100 new reviews are a lot for a small game and almost nothing for a game with a million reviews.
-6. We also compute the new reviews per month between the two dates, because the reviews a game already had in 2024 cannot come from a language it added later.
+1. Start with the cleaned 2024 games that had no Chinese, because only they can add it.
+2. Find the same games in the 2026 snapshot. Their price, genre, year and number of languages come from 2024, so that each game is described as it was before adding Chinese.
+3. Remove games that list 100 or more languages in 2026 (3.1), and games with 0 reviews in 2026. The second group had at least 10 reviews in 2024, so they were most likely taken off Steam.
+4. Compare the language lists of the two years to find the languages each game added. Other languages are counted too, because studios often add them together with Chinese.
+5. Compute the growth of each game in percent, because 100 new reviews are a lot for a small game and almost nothing for a game with a million reviews.
+6. Compute the new reviews per month between the two dates, because the reviews from before 2024 cannot come from a language added later.
 
 **Result:** `pcd_sq2_panel`, with 22,597 games, of which 321 added Simplified Chinese.
 
@@ -220,25 +236,16 @@ Both tables are saved in `outputs/tables/` as csv, so that sections 4 and 5 can 
 
 ## 4. Data analysis / EDA
 
-Before building a model, we looked at how the data is distributed and at the raw differences between games with and without Chinese. The observations are written under each output in the notebook, and the figures are in `outputs/eda/`.
+This section shows how the data is distributed and the raw differences between games with and without Chinese, before any model is trained. The observations are under each output in the notebook, and the figures are in `outputs/eda/`.
 
-| Step | What we did | What we found |
+| Step | Method | Result |
 |---|---|---|
-| 4.1.1 | We counted the games with and without Chinese in each genre, to see whether both sides are large enough to compare. | 31% of the games support Chinese. Massively Multiplayer, Sports and Racing have fewer than 1,000 games each, so their results are less certain. |
-| 4.1.2 | We drew a histogram of the reviews per game, once on the normal scale and once on a log scale. | The median game has 62 reviews but the mean is 2,806, because a few very popular games pull the mean up. We therefore use medians or a log scale. |
-| 4.1.3 | We computed the share of games with Chinese by release year, price and number of other languages. | Games with Chinese are newer, more expensive and translated into more languages. SQ1 must therefore compare games that are similar in these three things. |
-| 4.1.4 | We compared the median reviews of games with and without Chinese, for all games and in each genre. | Games with Chinese have more reviews in all nine genres (158 vs 45 overall, +251%). The gap goes from +376% in RPG to +115% in Casual. Part of this gap may come from the differences found in 4.1.3. |
-| 4.2.1 | We counted how many games added Chinese, by genre and by number of other languages added. | 321 games added Chinese, and 275 of them added other languages at the same time. Only 10 games added 10 or more languages without Chinese, so from here on we put 5-9 and 10+ together as 5+. Only six genres have 30 or more games that added Chinese, the minimum often suggested for each group (Roscoe, 1975, as cited in Felderer et al., 2022; Wilson VanVoorhis & Morgan, 2007). |
-| 4.2.2 | We compared the median growth of games that added Chinese and games that did not, among games that added a similar number of other languages. | Games that added Chinese grew more when they added 0 or 1-4 other languages (59% vs 18%, and 76% vs 43%), but less when they added 5 or more (53% vs 71%, where the 71% comes from only 60 games). We compare medians, because a few games grow extremely fast (Trombone Champ went from 100 to 9,777 reviews) and pull the mean up to 43% while the median is 18%. |
-
-**Figures**
-
-| Figure | Step |
-|---|---|
-| [Reviews per game, normal and log scale](outputs/eda/4_1_2_reviews_per_game.png) | 4.1.2 |
-| [Share of games with Chinese by year, price and number of other languages](outputs/eda/4_1_3_share_with_chinese_by_year_price_languages.png) | 4.1.3 |
-| [Median reviews with and without Chinese, by genre](outputs/eda/4_1_4_reviews_with_vs_without_chinese.png) | 4.1.4 |
-| [Median growth by number of other languages added](outputs/eda/4_2_2_review_growth_by_language_added.png) | 4.2.2 |
+| 4.1.1 | Number of games with and without Chinese, by genre | 31% of the games support Chinese. Massively Multiplayer, Sports and Racing have fewer than 1,000 games each, so their results are less certain. |
+| 4.1.2 | Histogram of reviews per game, normal and log scale | The median game has 62 reviews but the mean is 2,806, because a few very popular games pull it up. Medians or a log scale are therefore used. |
+| 4.1.3 | Share of games with Chinese, by year, price and other languages | Games with Chinese are newer, more expensive and translated into more languages, so SQ1 must compare games that are similar in these three things. |
+| 4.1.4 | Median reviews with and without Chinese, by genre | Games with Chinese have more reviews in all nine genres (158 vs 45 overall), but part of this gap may come from the differences in 4.1.3. |
+| 4.2.1 | Number of games that added Chinese, by genre and languages added | 321 games added Chinese, and 275 of them added other languages too. Only 10 games added 10 or more languages without Chinese, so 5-9 and 10+ are put together as 5+. Only six genres have 30 or more games that added Chinese, the minimum often suggested for each group (Roscoe, 1975, as cited in Felderer et al., 2022; Wilson VanVoorhis & Morgan, 2007). |
+| 4.2.2 | Median growth with and without adding Chinese, by languages added | Games that added Chinese grew more when they added 0 or 1-4 other languages (59% vs 18%, and 76% vs 43%), but less when they added 5 or more (53% vs 71%). |
 
 ## 5. Data modelling
 
