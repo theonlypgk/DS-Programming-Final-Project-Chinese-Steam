@@ -307,20 +307,20 @@ The table shows the new reviews per month by number of other languages added, wh
 
 **Method.** The SQ1 and SQ2 results of each genre are put next to each other, and two rules give the advice:
 - **Worth adding:** the gain in SQ1 is above 20% even in the lowest case, so that a very small gain does not count.
-- **Launch better than later:** the lowest SQ1 value is also above the highest SQ2 value. If the two ranges overlap, adding Chinese later may also help.
+- **Launch better than later:** the lowest SQ1 value is also above the highest SQ2 value. If the two ranges overlap, the advice is "both": launch, but adding Chinese later may also help.
 
 A genre is "not a priority" if even its highest SQ1 value is 20% or lower.
 
 The table shows the % of extra reviews per month of games that have Chinese (SQ1) and of games that added it later (SQ2).
 
-| Genre | SQ1: with Chinese | SQ2: added later | Advice |
+| Genre | SQ1: with Chinese | SQ2: added later | Translate at |
 |---|---:|---:|---|
-| Casual | +151% | +21% | translate at launch |
-| Strategy | +136% | +11% | translate at launch |
-| Simulation | +117% | -26%* | translate at launch |
-| RPG | +123% | +71% | translate at launch, later may also help |
-| Adventure | +108% | +58% | translate at launch, later may also help |
-| Action | +45% | +29% | translate at launch, later may also help |
+| Casual | +151% | +21% | launch |
+| Strategy | +136% | +11% | launch |
+| Simulation | +117% | -26%* | launch |
+| RPG | +123% | +71% | both |
+| Adventure | +108% | +58% | both |
+| Action | +45% | +29% | both |
 | Racing, Sports, Massively Multiplayer | unclear | too few games | not enough data |
 
 \* The negative % comes from a few unusual games in a small comparison group, so it does not mean that players avoid games with Chinese.

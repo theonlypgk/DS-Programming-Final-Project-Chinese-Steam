@@ -1,11 +1,11 @@
-genre,with Chinese,lowest,added later,highest,advice
-All genres,101,92,33,61,translate at launch
-Casual,151,128,21,93,translate at launch
-Strategy,136,105,11,79,translate at launch
-RPG,123,91,71,215,"translate at launch, later may also help"
-Simulation,117,84,-26,28,translate at launch
-Adventure,108,88,58,138,"translate at launch, later may also help"
+genre,with Chinese,lowest,added later,highest,translate at
+All genres,101,92,33,61,launch
+Casual,151,128,21,93,launch
+Strategy,136,105,11,79,launch
+RPG,123,91,71,215,both
+Simulation,117,84,-26,28,launch
+Adventure,108,88,58,138,both
 Massively Multiplayer,84,-21,-,-,not enough data
-Action,45,31,29,87,"translate at launch, later may also help"
+Action,45,31,29,87,both
 Racing,39,-6,-,-,not enough data
 Sports,26,-15,-,-,not enough data
