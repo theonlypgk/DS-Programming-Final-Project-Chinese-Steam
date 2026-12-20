@@ -257,3 +257,23 @@ Before building a model, we looked at how the data is distributed and at the raw
 3. **Evaluate:** the models predict the reviews of the test games, which they have never seen. A model passes when it predicts new games about as well as the training games. Both models for all genres pass, but in SQ1 those of Massively Multiplayer and Sports do not.
 4. **Result:** the models give the % of extra reviews per month that goes with Chinese.
 
+### 5.1 SQ1: How much larger is the reach of games with Simplified Chinese, and in which genres?
+
+**Method.** Games with Chinese are compared with similar games without it, first for all genres and then per genre.
+
+The table shows the reviews per month of a game with Chinese when a similar game without it gets 10.
+
+| Genre | Without Chinese | With Chinese | Difference |
+|---|---:|---:|---:|
+| **All genres** | 10 | **20** | +101% |
+| Casual | 10 | 25 | +151% |
+| Strategy | 10 | 24 | +136% |
+| RPG | 10 | 22 | +123% |
+| Simulation | 10 | 22 | +117% |
+| Adventure | 10 | 21 | +108% |
+| Action | 10 | 14 | +45% |
+
+**Result**
+- Games with Chinese get about twice as many reviews per month. The gain is largest in Casual and Strategy and smallest in Action.
+- Racing, Sports and Massively Multiplayer have no clear result, because each has fewer than 1,000 games and a few popular ones can change it. In Racing, for example, the gain falls from 39% to 19% without the 10 most popular games with Chinese.
+
