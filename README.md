@@ -215,3 +215,25 @@ Most games keep collecting reviews over time with or without Chinese, so growth 
 ### 3.3 Save the tables
 
 Both tables are saved in `outputs/tables/` as csv, so that sections 4 and 5 can start from them without cleaning the raw data again.
+
+## 4. Data analysis / EDA
+
+Before building a model, we looked at how the data is distributed and at the raw differences between games with and without Chinese. The observations are written under each output in the notebook, and the figures are in `outputs/eda/`.
+
+| Step | What we did | What we found |
+|---|---|---|
+| 4.1.1 | We counted the games with and without Chinese in each genre, to see whether both sides are large enough to compare. | 31% of the games support Chinese. Massively Multiplayer, Sports and Racing have fewer than 1,000 games each, so their results are less certain. |
+| 4.1.2 | We drew a histogram of the reviews per game, once on the normal scale and once on a log scale. | The median game has 62 reviews but the mean is 2,806, because a few very popular games pull the mean up. We therefore use medians or a log scale. |
+| 4.1.3 | We computed the share of games with Chinese by release year, price and number of other languages. | Games with Chinese are newer, more expensive and translated into more languages. SQ1 must therefore compare games that are similar in these three things. |
+| 4.1.4 | We compared the median reviews of games with and without Chinese, for all games and in each genre. | Games with Chinese have more reviews in all nine genres (158 vs 45 overall, +251%). The gap goes from +376% in RPG to +115% in Casual. Part of this gap may come from the differences found in 4.1.3. |
+| 4.2.1 | We counted how many games added Chinese, by genre and by number of other languages added. | 321 games added Chinese, and 275 of them added other languages at the same time. Only 10 games added 10 or more languages without Chinese, so from here on we put 5-9 and 10+ together as 5+. Only six genres have 30 or more games that added Chinese, the minimum often suggested for each group (Roscoe, 1975, as cited in Felderer et al., 2022; Wilson VanVoorhis & Morgan, 2007). |
+| 4.2.2 | We compared the median growth of games that added Chinese and games that did not, among games that added a similar number of other languages. | Games that added Chinese grew more when they added 0 or 1-4 other languages (59% vs 18%, and 76% vs 43%), but less when they added 5 or more (53% vs 71%, where the 71% comes from only 60 games). We compare medians, because a few games grow extremely fast (Trombone Champ went from 100 to 9,777 reviews) and pull the mean up to 43% while the median is 18%. |
+
+**Figures**
+
+| Figure | Step |
+|---|---|
+| [Reviews per game, normal and log scale](outputs/eda/4_1_2_reviews_per_game.png) | 4.1.2 |
+| [Share of games with Chinese by year, price and number of other languages](outputs/eda/4_1_3_share_with_chinese_by_year_price_languages.png) | 4.1.3 |
+| [Median reviews with and without Chinese, by genre](outputs/eda/4_1_4_reviews_with_vs_without_chinese.png) | 4.1.4 |
+| [Median growth by number of other languages added](outputs/eda/4_2_2_review_growth_by_language_added.png) | 4.2.2 |
