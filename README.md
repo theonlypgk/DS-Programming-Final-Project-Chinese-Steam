@@ -237,3 +237,23 @@ Before building a model, we looked at how the data is distributed and at the raw
 | [Share of games with Chinese by year, price and number of other languages](outputs/eda/4_1_3_share_with_chinese_by_year_price_languages.png) | 4.1.3 |
 | [Median reviews with and without Chinese, by genre](outputs/eda/4_1_4_reviews_with_vs_without_chinese.png) | 4.1.4 |
 | [Median growth by number of other languages added](outputs/eda/4_2_2_review_growth_by_language_added.png) | 4.2.2 |
+
+## 5. Data modelling
+
+**Linear regression** is used to compare similar games, because the 251% more reviews of games with Chinese in section 4 is not a fair comparison: these games are also newer, more expensive and translated into more languages.
+
+| | Compared games | Kept similar |
+|---|---|---|
+| SQ1 | with and without Chinese | genre, release year, price, number of other languages |
+| SQ2 | added and did not add Chinese after January 2024 | the same as SQ1, plus the reviews in 2024 and the number of other languages added |
+| SQ3 | the SQ1 and SQ2 results of each genre | no new model |
+
+**Unit.** All results are in **reviews per month**, because SQ1 covers the whole life of a game while SQ2 covers only the 29 months between the two snapshots. SQ1 divides all reviews by the months since release, and SQ2 divides the new reviews by the months between the two dates.
+
+**Steps for SQ1 and SQ2**
+
+1. **Train/test split:** 80% of the games train the model and 20% are kept aside to test it.
+2. **Train:** one model for all genres and one per genre. SQ2 also has a model for the number of languages added, because studios often add Chinese together with others.
+3. **Evaluate:** the models predict the reviews of the test games, which they have never seen. A model passes when it predicts new games about as well as the training games. Both models for all genres pass, but in SQ1 those of Massively Multiplayer and Sports do not.
+4. **Result:** the models give the % of extra reviews per month that goes with Chinese.
+
