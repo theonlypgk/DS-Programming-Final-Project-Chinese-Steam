@@ -80,7 +80,7 @@ Or, after step 5, run the whole notebook in one command: `jupyter nbconvert --to
 
 ## 1. Business understanding
 
-Mandarin Chinese has more native speakers than any other language, about 990 million ([Ethnologue, 2025](https://de.statista.com/statistik/daten/studie/674488/umfrage/sprachen-weltweit-mit-den-meisten-muttersprachlern)). Simplified Chinese is also the second most used language on Steam: in the survey of November 2026, 21.90% of the surveyed users had Steam in Simplified Chinese vs 39.50% in English ([Valve, 2026](https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam)). However, the problem is that for non-Chinese studios, reaching these players means translating the game, which costs money and time. We want to help a studio decide whether that cost is worth it.
+Mandarin Chinese has more native speakers than any other language, about 990 million ([Ethnologue, 2025](https://de.statista.com/statistik/daten/studie/674488/umfrage/sprachen-weltweit-mit-den-meisten-muttersprachlern)). Simplified Chinese is also the second most used language on Steam: in the survey of November 2026, 21.90% of the surveyed users had Steam in Simplified Chinese vs 39.50% in English ([Valve, 2026](https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam)). However, for non-Chinese studios, reaching these players means translating the game, which costs money and time. This project helps a studio decide whether that cost is worth it.
 
 **Main question:** should a Steam game support Simplified Chinese, for which genres, and when?
 
@@ -90,9 +90,9 @@ Mandarin Chinese has more native speakers than any other language, about 990 mil
 | SQ2 | Does adding Simplified Chinese after launch still increase reach, and in which genres? |
 | SQ3 | For each genre: translate at launch, later, or not a priority? |
 
-**Reach** means how many players a game gets to. It is measured by the number of reviews (positive and negative), because Steam does not publish sales and only someone who has the game can review it, so a game with more players usually has more reviews. In leaked sales data of 11,445 Steam games, units sold and number of reviews had a correlation of over 90% (Kontus, 2021).
+**Reach** means how many players a game gets to. Steam does not publish sales, so reach is measured by the number of reviews, both positive and negative. Only someone who has the game can review it, so a game with more players usually has more reviews. In leaked sales data of 11,445 Steam games, units sold and number of reviews had a correlation of over 90% (Kontus, 2021).
 
-Only a small part of the players writes a review, so 8 reviews per month stand for many more than 8 new players. The number of reviews is therefore used to compare games with each other, and not to count their players.
+Only a small part of the players writes a review, so 8 reviews per month stand for many more than 8 new players. The number of reviews is therefore used only to compare games with each other.
 
 ## 2. Data collection
 
