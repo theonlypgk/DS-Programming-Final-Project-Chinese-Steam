@@ -379,11 +379,11 @@ Section numbers follow the notebook.
 
 | Member | Role | Main contributions |
 |---|---|---|
-| Khanh Phung | | |
-| Hưng | | |
-| Phú | | |
-| Chí Minh | | |
-| Khúc | | |
+| Phung Gia Khanh | Team leader | Business understanding (1), data cleaning 3.1.1-3.1.4, SQ2 models by languages added and by genre (5.2.2B-5.2.3C), SQ3 conclusion, Quarto report |
+| Dinh Khai Hung | Data cleaning and SQ1 | Data cleaning 3.1.5-3.1.8, plan of section 5, SQ1 genre models and results (5.1.3B-5.1.4) |
+| Tran Minh Phu | EDA and SQ1 | Notebook setup, EDA 4.1, SQ1 train/test split, training and evaluation (5.1.1-5.1.3), references |
+| Tran Chi Minh | Repository and README | Repository setup (requirements, Git LFS tracking, output folders), README, SQ2 panel and saved tables (3.2-3.3), presentation slides |
+| Khuc Nhat Minh | Data collection, EDA and SQ2 | Data collection (2) and data README, project folder structure, raw data with Git LFS, EDA 4.2, SQ2 models for all genres (5.2-5.2.3A), model deployment (6) |
 
 ## Use of AI tools
 
