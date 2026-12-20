@@ -42,35 +42,86 @@ _quarto.yml                            settings to build the report
 
 - `data/` = input only; `outputs/` = everything the notebook writes → Run All writes it again.
 
-**Needed (install once)**
-- [Git](https://git-scm.com) with [Git LFS](https://git-lfs.com) (the Windows installer of Git already includes Git LFS)
-- Python 3.12 or 3.13
-- [VS Code](https://code.visualstudio.com) with the Python and Jupyter extensions
-- [Quarto](https://quarto.org) to build the report
-  - Windows: open PowerShell and run `winget install Posit.Quarto`
-  - Mac: open Terminal and run `brew install --cask quarto` (needs [Homebrew](https://brew.sh))
+You need [Git](https://git-scm.com) and [VS Code](https://code.visualstudio.com) on your computer. Run the commands one line at a time, and wait until each one finishes.
 
-**Steps**
-1. Open a terminal (VS Code: *Terminal → New Terminal*).
-2. Turn on Git LFS, once per computer: `git lfs install`
-3. Download the project: `git clone https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam.git`
-4. Go into the project folder: `cd DS-Programming-Final-Project-Chinese-Steam`
-5. Install the packages: `pip install -r requirements.txt`
-6. In VS Code: *File → Open Folder* → choose `DS-Programming-Final-Project-Chinese-Steam`, then open `scripts/steam_chinese_analysis.ipynb`.
-7. *Select Kernel* (top right) → choose the Python used in step 5.
-8. Click *Run All*.
-9. Build the report: in the terminal, in the project folder, run `quarto render`. The result is `report/report.pdf`.
+## Step 1. Install the tools (once per computer)
 
-Or, after step 5, run the whole notebook in one command: `jupyter nbconvert --to notebook --execute --inplace scripts/steam_chinese_analysis.ipynb`
+1. Open VS Code and click *Terminal → New Terminal*.
+2. Install Git LFS (downloads the large data files), Python 3.13 and Quarto (builds the report).
 
-**If something goes wrong**
-- `data/raw/games_2026.csv` is only a few lines (not ~400 MB) → run `git lfs pull` in the project folder.
-- `ModuleNotFoundError` → the kernel is not the Python of step 5 → choose it again (step 7).
-- `quarto` is not recognized (Windows) or `command not found: quarto` (Mac) → Quarto is not installed, or the terminal was opened before it was installed → install it, then close and reopen VS Code.
-- `Jupyter is not available in this Python installation` when building the report → Quarto uses another Python than the one of step 5 → install the packages there too: `py -m pip install -r requirements.txt` (Windows) or `python3 -m pip install -r requirements.txt` (Mac).
-- Project already cloned before → get the latest version with `git pull`.
+   **Windows** (if a question appears, type `Y` and press Enter)
+   ```
+   winget install GitHub.GitLFS
+   winget install Python.Python.3.13
+   winget install Posit.Quarto
+   ```
 
-**How to read the notebook**
+   **Mac** (needs [Homebrew](https://brew.sh))
+   ```
+   brew install git-lfs python@3.13
+   brew install --cask quarto
+   ```
+
+3. Click the *Extensions* icon on the left of VS Code, then search for and install **Python** and **Jupyter** (both by Microsoft).
+4. Close VS Code completely and open it again, so that it finds the new tools.
+
+## Step 2. Download the project (about 660 MB)
+
+1. Click *Terminal → New Terminal* and run (Windows and Mac):
+   ```
+   cd ~
+   git lfs install
+   git clone https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam.git steam-project
+   ```
+
+   If `steam-project` already exists, run this line instead and open `steam-project-2` below:
+   ```
+   git clone https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam.git steam-project-2
+   ```
+
+2. Click *File → Open Folder* and choose `steam-project` in your home folder (Windows: `C:\Users\<your name>`, Mac: `/Users/<your name>`). If VS Code asks, click *Yes, I trust the authors*.
+
+## Step 3. Install the packages
+
+Click *Terminal → New Terminal* and run:
+
+**Windows** (if "running scripts is disabled" appears in red, ignore it, because these commands still work)
+```
+py -3.13 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+**Mac**
+```
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+## Step 4. Run the notebook (Windows and Mac)
+
+1. In the file list on the left, open `scripts` → `steam_chinese_analysis.ipynb`.
+2. Click *Select Kernel* (top right) → *Python Environments* → `.venv`. If `.venv` is not in the list, press *Ctrl + Shift + P* (Mac: *Cmd + Shift + P*), choose *Developer: Reload Window*, then select the kernel again.
+3. Click *Run All* (top). It takes about one minute, and every cell should finish without an error.
+
+## Step 5. Build the report
+
+Run in the same terminal as step 3:
+
+**Windows**
+```
+$env:QUARTO_PYTHON = "$PWD\.venv\Scripts\python.exe"
+quarto render
+start report\report.pdf
+```
+
+**Mac**
+```
+export QUARTO_PYTHON="$PWD/.venv/bin/python"
+quarto render
+open report/report.pdf
+```
+
+## How to read the notebook
 - The steps have the same numbers as in this file (for example 3.1.4 or 4.1.2).
 - The comments above each block of code explain what the block does and why it is needed.
 
@@ -380,7 +431,7 @@ Section numbers follow the notebook.
 | Member | Role | Main contributions |
 |---|---|---|
 | Phung Gia Khanh | Team leader | Business understanding (1), data cleaning 3.1.1-3.1.4, SQ2 models by languages added and by genre (5.2.2B-5.2.3C), SQ3 conclusion, Quarto report |
-| Dinh Khai Hung | Data cleaning and SQ1 | Data cleaning 3.1.5-3.1.8, plan of section 5, SQ1 genre models and results (5.1.3B-5.1.4) |
+| Dinh Khai Hung | Data cleaning and SQ1 | Data cleaning 3.1.5-3.1.8, plan of section 5 (data modelling) and guidance of the team in all its steps, SQ1 genre models and results (5.1.3B-5.1.4), development of the bonus app |
 | Tran Minh Phu | EDA and SQ1 | Notebook setup, EDA 4.1, SQ1 train/test split, training and evaluation (5.1.1-5.1.3), references |
 | Tran Chi Minh | Repository and README | Repository setup (requirements, Git LFS tracking, output folders), README, SQ2 panel and saved tables (3.2-3.3), presentation slides |
 | Khuc Nhat Minh | Data collection, EDA and SQ2 | Data collection (2) and data README, project folder structure, raw data with Git LFS, EDA 4.2, SQ2 models for all genres (5.2-5.2.3A), model deployment (6) |
@@ -388,6 +439,8 @@ Section numbers follow the notebook.
 ## Use of AI tools
 
 ## References
+
+Anthropic. (2026). *Claude Opus 5.5* [Large language model]. https://claude.ai
 
 Ethnologue. (2025). *Number of native speakers of the most spoken languages worldwide in 2025* [Data set]. Statista. https://de.statista.com/statistik/daten/studie/674488/umfrage/sprachen-weltweit-mit-den-meisten-muttersprachlern
 

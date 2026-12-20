@@ -37,7 +37,7 @@ def show(table, first):
 
 **GitHub repository:** [theonlypgk/DS-Programming-Final-Project-Chinese-Steam](https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam)
 
-# Introduction - 1.5 pages
+# Introduction
 
 ## Motivation
 
@@ -114,7 +114,7 @@ Games that cannot be compared fairly are removed in seven steps, which are shown
 - Step 7 shows \<NA\> for 2024, because this step is not applied to the 2024 file. All 2024 games with any Chinese are removed later, when the table for SQ2 is built.
 - Games made for China first are found by their languages and developer names, so a Chinese studio with an English name and release (e.g. Black Myth: Wukong) still counts as translated.
 
-# SQ1: How much larger is the reach of games with Simplified Chinese, and in which genres? - 2.5 pages
+# SQ1: How much larger is the reach of games with Simplified Chinese, and in which genres?
 
 ## Introduction
 
@@ -277,7 +277,7 @@ show(table, "Genre")
 - However, the gain is not sure in Racing, Sports and MM, because their lowest values are below 0%. They have fewer than 1,000 games each, so a few games can change the result.
 - The data also has no marketing budget, studio size or game quality, so games with Chinese may also be better funded or better made. Therefore, the result shows that Chinese goes with more reviews, but it cannot show that Chinese causes them.
 
-# SQ2: Does adding Simplified Chinese after launch still increase reach, and in which genres? - 2.5 pages
+# SQ2: Does adding Simplified Chinese after launch still increase reach, and in which genres?
 
 ## Introduction
 
@@ -297,7 +297,7 @@ show(table, "Genre")
 
 - New reviews per month since January 2024 are used, because earlier reviews were written before the game added Chinese. The log and the 80/20 split are the same as in SQ1.
 - Three types of models are trained: for all genres to find the extra new reviews, for the number of languages added to find how many to add, and per genre to find which genres benefit.
-- Since 30 is a common minimum ([Wilson VanVoorhis & Morgan, 2007](#vanvoorhis-2007)), only the six genres with at least 30 games that added Chinese get a model. Racing, Sports and MM are left out, as only 8, 5 and 1 of their games added Chinese.
+- Since 30 is a common minimum (Roscoe, 1975, as cited in [Felderer et al., 2022](#felderer-2022); [Wilson VanVoorhis & Morgan, 2007](#vanvoorhis-2007)), only the six genres with at least 30 games that added Chinese get a model. Racing, Sports and MM are left out, as they have only 8, 5 and 1.
 - For the same reason, the number of languages added is compared only for all genres together, because no language group within a genre has 30 games both with and without Chinese.
 
 #### Model evaluation {.unnumbered}
@@ -465,7 +465,7 @@ show(table, "Genre")
 #show heading: set block(sticky: false)
 ```
 
-# SQ3: For each genre, translate at launch, later, or not a priority? - 1.5 pages
+# SQ3: For each genre, translate at launch, later, or not a priority?
 
 ```{=typst}
 // Keep the next headings with their text again.
@@ -589,19 +589,52 @@ The project can be extended in three ways:
 
 {{< pagebreak >}}
 
-# Team contribution - 1 page {.unnumbered}
+# Team contribution {.unnumbered}
 
-| Member          | Role | Contribution |
-|:----------------|:-----|:-------------|
-| Phùng Gia Khánh |      |              |
-| Trần Chí Minh   |      |              |
-| Trần Minh Phú   |      |              |
-| Đinh Khải Hưng  |      |              |
-| Khúc Nhật Minh  |      |              |
+The tasks of each member are shown in the table below. The numbers in brackets are the steps of the notebook.
+
+::: {}
+```{=typst}
+#set table(stroke: 0.5pt + gray, inset: (x: 5pt, y: 5pt))
+#set par(justify: false)
+```
+
++--------------------------------+------------------------------+--------------------------------------------------------------------------------+
+| Member                         | Role                         | Contribution                                                                   |
++:===============================+:=============================+:===============================================================================+
+| Phùng Gia Khánh                | Team leader                  | - Business understanding (1)                                                   |
+|                                |                              | - Data cleaning (3.1.1-3.1.4)                                                  |
+|                                |                              | - SQ2 models by languages added and by genre (5.2.2B-5.2.3C)                   |
+|                                |                              | - SQ3 conclusion                                                               |
+|                                |                              | - Quarto report                                                                |
++--------------------------------+------------------------------+--------------------------------------------------------------------------------+
+| Trần Chí Minh                  | Repository and README        | - Repository setup (requirements, Git LFS tracking, output folders)            |
+|                                |                              | - README                                                                       |
+|                                |                              | - SQ2 panel and saved tables (3.2-3.3)                                         |
+|                                |                              | - Presentation slides                                                          |
++--------------------------------+------------------------------+--------------------------------------------------------------------------------+
+| Trần Minh Phú                  | EDA and SQ1                  | - Notebook setup                                                               |
+|                                |                              | - EDA (4.1)                                                                    |
+|                                |                              | - SQ1 train/test split, training and evaluation (5.1.1-5.1.3)                  |
+|                                |                              | - References                                                                   |
++--------------------------------+------------------------------+--------------------------------------------------------------------------------+
+| Đinh Khải Hưng                 | Data cleaning and SQ1        | - Data cleaning (3.1.5-3.1.8)                                                  |
+|                                |                              | - Plan of section 5 (data modelling) and guidance of the team in all its steps |
+|                                |                              | - SQ1 genre models and results (5.1.3B-5.1.4)                                  |
+|                                |                              | - Development of the bonus app                                                 |
++--------------------------------+------------------------------+--------------------------------------------------------------------------------+
+| Khúc Nhật Minh                 | Data collection, EDA and     | - Data collection (2) and data README                                          |
+|                                | SQ2                          | - Project folder structure                                                     |
+|                                |                              | - Raw data with Git LFS                                                        |
+|                                |                              | - EDA (4.2)                                                                    |
+|                                |                              | - SQ2 models for all genres (5.2-5.2.3A)                                       |
+|                                |                              | - Model deployment (6)                                                         |
++--------------------------------+------------------------------+--------------------------------------------------------------------------------+
+:::
 
 {{< pagebreak >}}
 
-# Individual reflections - 0.5 page each {.unnumbered}
+# Individual reflections {.unnumbered}
 
 ## Phùng Gia Khánh {.unnumbered}
 
@@ -615,9 +648,11 @@ The project can be extended in three ways:
 
 {{< pagebreak >}}
 
-# References - 1 page {.unnumbered}
+# References {.unnumbered}
 
+- [Anthropic. (2026).]{#anthropic-2026} [*Claude Opus 5.5*](https://claude.ai) [Large language model].
 - [Ethnologue. (2025).]{#ethnologue-2025} [*Number of native speakers of the most spoken languages worldwide in 2025*](https://de.statista.com/statistik/daten/studie/674488/umfrage/sprachen-weltweit-mit-den-meisten-muttersprachlern) [Data set]. Statista.
+- [Felderer, B., Sand, M., & Bruch, C. (2022).]{#felderer-2022} [*Sample size calculation for complex sampling designs*](https://doi.org/10.15465/gesis-sg_en_042) (GESIS Survey Guidelines, Version 1.0). GESIS – Leibniz Institute for the Social Sciences.
 - [FronkonGames. (2024).]{#fronkongames-2024} [*Steam games dataset*](https://huggingface.co/datasets/FronkonGames/steam-games-dataset/tree/aefdeb1ff1a739b92ac5338682cc2610a0328505) (Version aefdeb1) [Data set]. Hugging Face.
 - [FronkonGames. (2026).]{#fronkongames-2026} [*Steam games dataset*](https://huggingface.co/datasets/FronkonGames/steam-games-dataset/tree/52ba62abfa707a2fa31f4d147c2777a9d9fbd2da) (Version 52ba62a) [Data set]. Hugging Face.
 - [Kontus, K. (2021, August 2).]{#kontus-2021} [*How to estimate Steam video game sales in 2021?*](https://gamedeveloper.com/business/how-to-estimate-steam-video-game-sales-in-2021-) Game Developer.
@@ -626,7 +661,7 @@ The project can be extended in three ways:
 
 {{< pagebreak >}}
 
-# Appendix - 1 page {.unnumbered}
+# Appendix {.unnumbered}
 
 ```{=typst}
 // Number the tables of the Appendix A1, A2, ...
