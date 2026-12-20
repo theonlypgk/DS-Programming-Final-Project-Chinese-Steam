@@ -106,3 +106,70 @@ We use the Steam Games Dataset by FronkonGames (Hugging Face `FronkonGames/steam
 | Raw rows | 85,103 | 125,855 |
 | Used for | SQ2 | SQ1, SQ2 |
 
+## 3. Data processing
+
+### 3.1 Clean the data
+
+Both snapshots are cleaned in the same way. Otherwise, a difference between 2024 and 2026 could come from our cleaning and not from the games.
+
+**Problems in the raw data and how we fixed them**
+
+| Problem | Why it matters | What we did |
+|---|---|---|
+| Two column names in the 2026 file are stuck together (`DiscountDLC count`). | Every later column gets the wrong name. | We split the name back into two before reading the file. |
+| Steam had a sale when the 2026 snapshot was taken. | A $25 game at -70% looks like a $7 game. | We computed the normal price from the sale price and the discount. |
+| Language and tag cells contain leftovers of the store page, such as `[b]`. | "English[b][/b]" and "English" count as two languages. | We removed the leftovers. |
+| Steam renamed "Portuguese" to "Portuguese - Portugal". | Games look as if they added a new language after 2024. | We use the new name in both snapshots. |
+| 2,009 games in 2026 list 100 or more languages. | They most likely ticked every language on Steam without translating, so they would wrongly count as "with Chinese". | We removed them. The limit is 100 because very few games (74) list between 40 and 99. |
+
+**What we added to each game**
+
+- **Reach:** the number of positive and negative reviews together.
+- **Simplified Chinese:** whether the game supports it.
+- **Genre:** Steam lets players vote for tags, so we take the most voted tag that is a genre. The genre names come from Steam's own labels. We kept the labels that appear on at least 2% of the games, and left out Indie, Early Access and Free to Play because they do not describe a type of gameplay.
+- **Price, release year and number of other languages:** each is cut into a few ranges, so that we can compare games that are similar in these three things.
+
+**Which games we removed**
+
+| Step | Why | Games left in 2026 |
+|---|---|---:|
+| All games | | 125,855 |
+| Remove games made for China first | Chinese is their original language, so it is not a translation. | 121,228 |
+| Remove Early Access games | They are still unfinished. | 110,107 |
+| Keep games with 10 or more reviews | With fewer, two or three extra reviews already look like a big difference. | 50,160 |
+| Keep games at least 12 months old | Newer games have not had time to collect reviews. | 49,838 |
+| Keep games with a genre | Without one, we do not know which games to compare them with. | 48,371 |
+| Remove games that list 100 or more languages | This is most likely not a real translation. | 47,932 |
+| Remove games with only Traditional Chinese | They are neither "with" nor "without" Chinese: Chinese players can read them, but they have no Simplified Chinese. | 47,164 |
+
+**How we found the games made for China first.** No column says where a game was made, so we use two rules. A game is removed if it has Chinese text but no English text, or if every developer has a name in Chinese characters. Japanese names also use Chinese characters, so a name that contains kana (letters only Japanese uses) does not count. We did not write a list of Chinese studios by hand, because we could not check it vs 125,000 games.
+
+**Very popular games stay in the data.** Some games have millions of reviews. These games are really that popular and the numbers are not errors, so we did not remove them or change their numbers. To stop them from distorting the results, we compare medians and not means.
+
+**Result:** `pcd_games_clean`, with 47,164 games, of which 14,739 support Simplified Chinese.
+
+**Data dictionary**
+
+| Column | Description |
+|---|---|
+| `app_id` | Steam application id |
+| `name` | game title |
+| `genre_group` | Steam genre: Action, Adventure, Casual, Massively Multiplayer, Racing, RPG, Simulation, Sports or Strategy |
+| `release_year` | year of release |
+| `year_band` | release-year range: <=2017, 2018-2019, 2020-2021, 2022+ |
+| `price` | list price in USD |
+| `price_tier` | list-price range: free, <$5, $5-10, $10-20, >$20 |
+| `n_other_langs` | number of supported languages other than English and Chinese |
+| `n_other_langs_bin` | range of other languages: 0 (46% of the games), 1-4 (27%), 5-9 (18%), 10+ (9%) |
+| `has_zh` | 1 = supports Simplified Chinese, 0 = no Chinese at all |
+| `total_reviews` | positive + negative reviews (= reach) |
+| `age_months` | age of the game in months, from the release to 2026-06-20 |
+| `reviews_per_month` | total_reviews / age_months |
+
+**First 3 rows**
+
+| app_id | name | genre_group | release_year | year_band | price | price_tier | n_other_langs | n_other_langs_bin | has_zh | total_reviews | age_months | reviews_per_month |
+|---:|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | Counter-Strike | Action | 2000 | <=2017 | 9.95 | $5-10 | 5 | 5-9 | 1 | 250245 | 307.8 | 813.033406 |
+| 20 | Team Fortress Classic | Action | 1999 | <=2017 | 4.96 | <$5 | 6 | 5-9 | 1 | 8738 | 326.9 | 26.733136 |
+| 30 | Day of Defeat | Action | 2003 | <=2017 | 4.96 | <$5 | 4 | 1-4 | 0 | 7102 | 277.8 | 25.561373 |
