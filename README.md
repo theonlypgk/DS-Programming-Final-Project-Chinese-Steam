@@ -110,26 +110,29 @@ Both files are saved in `data/raw/`, because the online dataset keeps being upda
 
 ## 3. Data processing
 
-### 3.1 Clean the data
+### 3.1 Process the two snapshots
 
-Both snapshots are cleaned in the same way. Otherwise, a difference between 2024 and 2026 could come from our cleaning and not from the games.
+Both snapshots are processed in the same way, so that a difference between 2024 and 2026 comes from the games and not from the processing.
 
-**Problems in the raw data and how we fixed them**
+#### a) Data wrangling
 
-| Problem | Why it matters | What we did |
+The raw values are fixed first, because the next steps need correct names, prices, languages and tags.
+
+**Problems in the raw data**
+
+| Problem | Effect | Solution |
 |---|---|---|
-| Two column names in the 2026 file are stuck together (`DiscountDLC count`). | Every later column gets the wrong name. | We split the name back into two before reading the file. |
-| Steam had a sale when the 2026 snapshot was taken. | A $25 game at -70% looks like a $7 game. | We computed the normal price from the sale price and the discount. |
-| Language and tag cells contain leftovers of the store page, such as `[b]`. | "English[b][/b]" and "English" count as two languages. | We removed the leftovers. |
-| Steam renamed "Portuguese" to "Portuguese - Portugal". | Games look as if they added a new language after 2024. | We use the new name in both snapshots. |
-| 2,009 games in 2026 list 100 or more languages. | They most likely ticked every language on Steam without translating, so they would wrongly count as "with Chinese". | We removed them. The limit is 100 because very few games (74) list between 40 and 99. |
+| Two column names in the 2026 file are stuck together (`DiscountDLC count`). | Every later column gets the wrong name. | Split the name back into two before reading the file. |
+| Steam had a sale when the 2026 snapshot was taken. | A $25 game at -70% looks like a $7 game. | Compute the normal price from the sale price and the discount. |
+| Language and tag cells contain leftovers of the store page, such as `[b]`. | "English[b][/b]" and "English" count as two languages. | Remove the leftovers. |
+| Steam renamed "Portuguese" to "Portuguese - Portugal". | Games look as if they added a new language after 2024. | Use the new name in both snapshots. |
 
-**What we added to each game**
+**Columns added to each game**
 
 - **Reach:** the number of positive and negative reviews together.
 - **Simplified Chinese:** whether the game supports it.
-- **Genre:** Steam lets players vote for tags, so we take the most voted tag that is a genre. The genre names come from Steam's own labels. We kept the labels that appear on at least 2% of the games, and left out Indie, Early Access and Free to Play because they do not describe a type of gameplay.
-- **Price, release year and number of other languages:** each is cut into a few ranges, so that we can compare games that are similar in these three things.
+- **Genre:** the tag with the most player votes that is also a genre label of Steam. Only labels on at least 2% of the games are kept. Indie, Early Access and Free to Play are left out, because they do not describe a type of gameplay.
+- **Price, release year and number of other languages:** each is cut into a few ranges, so that similar games can be compared.
 
 **Which games we removed**
 
