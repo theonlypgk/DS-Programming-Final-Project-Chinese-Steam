@@ -80,7 +80,7 @@ Or, after step 5, run the whole notebook in one command: `jupyter nbconvert --to
 
 ## 1. Business understanding
 
-Mandarin Chinese has more native speakers than any other language, about 990 million ([Ethnologue, 2025](https://de.statista.com/statistik/daten/studie/674488/umfrage/sprachen-weltweit-mit-den-meisten-muttersprachlern)). Simplified Chinese is also the second most used language on Steam: in the survey of November 2026, 21.90% of the surveyed users had Steam in Simplified Chinese vs 39.50% in English ([Valve, 2026](https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam)). However, the problem is that for non-Chinese studios, reaching these players means translating the game, which costs money and time. We want to help a studio decide whether that cost is worth it.
+Mandarin Chinese has more native speakers than any other language, about 990 million ([Ethnologue, 2025](https://de.statista.com/statistik/daten/studie/674488/umfrage/sprachen-weltweit-mit-den-meisten-muttersprachlern)). Simplified Chinese is also the second most used language on Steam: in the survey of November 2026, 21.90% of the surveyed users had Steam in Simplified Chinese vs 39.50% in English ([Valve, 2026](https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam)). However, for non-Chinese studios, reaching these players means translating the game, which costs money and time. This project helps a studio decide whether that cost is worth it.
 
 **Main question:** should a Steam game support Simplified Chinese, for which genres, and when?
 
@@ -90,13 +90,15 @@ Mandarin Chinese has more native speakers than any other language, about 990 mil
 | SQ2 | Does adding Simplified Chinese after launch still increase reach, and in which genres? |
 | SQ3 | For each genre: translate at launch, later, or not a priority? |
 
-**Reach** means how many players a game gets to. It is measured by the number of reviews (positive and negative), because Steam does not publish sales and only someone who has the game can review it, so a game with more players usually has more reviews. In leaked sales data of 11,445 Steam games, units sold and number of reviews had a correlation of over 90% (Kontus, 2021).
+**Reach** means how many players a game gets to. Steam does not publish sales, so reach is measured by the number of reviews, both positive and negative. Only someone who has the game can review it, so a game with more players usually has more reviews. In leaked sales data of 11,445 Steam games, units sold and number of reviews had a correlation of over 90% (Kontus, 2021).
 
-Only a small part of the players writes a review, so 8 reviews per month stand for many more than 8 new players. The number of reviews is therefore used to compare games with each other, and not to count their players.
+Only a small part of the players writes a review, so 8 reviews per month stand for many more than 8 new players. The number of reviews is therefore used only to compare games with each other.
 
 ## 2. Data collection
 
-We use the Steam Games Dataset by FronkonGames (Hugging Face `FronkonGames/steam-games-dataset`, MIT license), which has one row per game. SQ2 wants to know how many % more reviews games get after adding Chinese, compared to games of the same genre that did not add it. So we need the languages and the number of reviews of every game at two dates, before (January 2024) and after (June 2026). Both are saved in `data/raw/`, because the online dataset keeps being updated and our results must stay the same on every run. Details are in [data/README.md](data/README.md).
+The data come from the Steam Games Dataset by FronkonGames (Hugging Face `FronkonGames/steam-games-dataset`, MIT license), which has one row per game. Two snapshots are used, January 2024 and June 2026, because measuring the extra reviews needs the languages and reviews of each game before and after it added Chinese.
+
+Both files are saved in `data/raw/`, because the online dataset keeps being updated and the results must stay the same on every run. Details are in [data/README.md](data/README.md).
 
 | | 2024 snapshot | 2026 snapshot |
 |---|---|---|
