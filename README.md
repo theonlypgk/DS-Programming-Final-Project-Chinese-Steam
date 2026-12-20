@@ -350,3 +350,46 @@ The working pilot is the notebook `scripts/steam_chinese_analysis.ipynb`: *Run A
 | Add the cost of a translation, e.g. from the number of words in the game. | A studio can see whether the extra reach is worth the price. |
 | Run SQ2 again when more games have added Chinese. | The results per genre become more certain. |
 
+---
+
+## Limitations
+
+Section numbers follow the notebook.
+
+| Section | Issue |
+|---|---|
+| 3.1.3 | Steam does not publish sales or the language of each player, so it is unknown how many of the reviews come from Chinese players. |
+| 3.1.4 | Chinese studios are found by their languages and developer names, so one with an English name and an English release (e.g. Black Myth: Wukong) is still counted as a translated game. |
+| 3.2.1 | With only two snapshots, the exact day a game added Chinese is unknown, so part of its growth may have come before the translation. |
+| 4.2.1 | Few games added Chinese after January 2024, so the SQ2 results are less certain than those of SQ1. |
+| 5.1.4 | Games with Chinese may also be better funded or better made, because the data has no marketing budget, studio size or game quality. The result therefore cannot show that Chinese causes the extra reviews. |
+| 5.2.4 | Part of the gain after adding Chinese may come from a big update, a sale or promotion at the same time, because the data does not show what else a studio did. |
+| 5.3 | The data has no translation costs, so a studio still has to compare the advice with the price of its own translation. |
+
+## Team and contributions
+
+| Member | Role | Main contributions |
+|---|---|---|
+| Khanh Phung | | |
+| Hưng | | |
+| Phú | | |
+| Chí Minh | | |
+| Khúc | | |
+
+## Use of AI tools
+
+## References
+
+Ethnologue. (2025). *Number of native speakers of the most spoken languages worldwide in 2025* [Data set]. Statista. https://de.statista.com/statistik/daten/studie/674488/umfrage/sprachen-weltweit-mit-den-meisten-muttersprachlern
+
+Felderer, B., Sand, M., & Bruch, C. (2022). *Sample size calculation for complex sampling designs* (GESIS Survey Guidelines, Version 1.0). GESIS – Leibniz Institute for the Social Sciences. https://doi.org/10.15465/gesis-sg_en_042
+
+FronkonGames. (2024). *Steam games dataset* (Version aefdeb1) [Data set]. Hugging Face. https://huggingface.co/datasets/FronkonGames/steam-games-dataset/tree/aefdeb1ff1a739b92ac5338682cc2610a0328505
+
+FronkonGames. (2026). *Steam games dataset* (Version 52ba62a) [Data set]. Hugging Face. https://huggingface.co/datasets/FronkonGames/steam-games-dataset/tree/52ba62abfa707a2fa31f4d147c2777a9d9fbd2da
+
+Kontus, K. (2021, August 2). *How to estimate Steam video game sales in 2021?* Game Developer. https://gamedeveloper.com/business/how-to-estimate-steam-video-game-sales-in-2021-
+
+Valve. (2026). *Steam Hardware & Software Survey: November 2026*. Retrieved December 20, 2026, from https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam
+
+Wilson VanVoorhis, C. R., & Morgan, B. L. (2007). Understanding power and rules of thumb for determining sample sizes. *Tutorials in Quantitative Methods for Psychology*, *3*(2), 43–50. https://doi.org/10.20982/tqmp.03.2.p043
