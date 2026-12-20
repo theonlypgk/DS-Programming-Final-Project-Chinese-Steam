@@ -134,22 +134,35 @@ The raw values are fixed first, because the next steps need correct names, price
 - **Genre:** the tag with the most player votes that is also a genre label of Steam. Only labels on at least 2% of the games are kept. Indie, Early Access and Free to Play are left out, because they do not describe a type of gameplay.
 - **Price, release year and number of other languages:** each is cut into a few ranges, so that similar games can be compared.
 
-**Which games we removed**
+#### b) Data cleaning
 
-| Step | Why | Games left in 2026 |
-|---|---|---:|
-| All games | | 125,855 |
-| Remove games made for China first | Chinese is their original language, so it is not a translation. | 121,228 |
-| Remove Early Access games | They are still unfinished. | 110,107 |
-| Keep games with 10 or more reviews | With fewer, two or three extra reviews already look like a big difference. | 50,160 |
-| Keep games at least 12 months old | Newer games have not had time to collect reviews. | 49,838 |
-| Keep games with a genre | Without one, we do not know which games to compare them with. | 48,371 |
-| Remove games that list 100 or more languages | This is most likely not a real translation. | 47,932 |
-| Remove games with only Traditional Chinese | They are neither "with" nor "without" Chinese: Chinese players can read them, but they have no Simplified Chinese. | 47,164 |
+Games that cannot be compared fairly are removed in seven steps.
 
-**How we found the games made for China first.** No column says where a game was made, so we use two rules. A game is removed if it has Chinese text but no English text, or if every developer has a name in Chinese characters. Japanese names also use Chinese characters, so a name that contains kana (letters only Japanese uses) does not count. We did not write a list of Chinese studios by hand, because we could not check it vs 125,000 games.
+| Step | Reason | Games left, 2024 | Games left, 2026 |
+|---|---|---:|---:|
+| All games | | 85,103 | 125,855 |
+| 1. Remove games made for China first | Chinese is their original language and not a translation. | 81,955 | 121,228 |
+| 2. Remove Early Access games | They are still unfinished. | 72,055 | 110,107 |
+| 3. Remove games with fewer than 10 reviews | Two or three extra reviews would already look like a big difference. | 36,707 | 50,160 |
+| 4. Remove games younger than 12 months | They have had little time to collect reviews. | 34,650 | 49,838 |
+| 5. Remove games without a genre | There is no group to compare them with. | 33,441 | 48,371 |
+| 6. Remove games that list 100 or more languages | They most likely ticked every language without translating. | 33,441 | 47,932 |
+| 7. Remove games with only Traditional Chinese | They have Chinese but no Simplified Chinese, so they fit neither side. | \<NA\> | 47,164 |
 
-**Very popular games stay in the data.** Some games have millions of reviews. These games are really that popular and the numbers are not errors, so we did not remove them or change their numbers. To stop them from distorting the results, we compare medians and not means.
+Step 7 shows \<NA\> for 2024, because it is not applied to that file. All 2024 games with any Chinese are removed later, when the SQ2 panel is built (3.2).
+
+**Rules for games made for China first (step 1)**
+- No column says where a game was made, so its languages and developer names are used instead.
+- A game is removed if it has Chinese text but no English text, or if every developer has a name in Chinese characters.
+- A name with kana (letters only Japanese uses) does not count, because Japanese names also use Chinese characters.
+- No list of Chinese studios is made by hand, because it could not be checked against 125,000 games.
+
+**Limit of 100 languages (step 6)**
+- The limit is 100, because very few games (74) list between 40 and 99 languages, while 2,009 games list 100 or more.
+
+**Very popular games**
+- Games with millions of reviews stay in the data, because they are really that popular and their numbers are not errors.
+- Medians are compared instead of means, so that these games do not distort the results.
 
 **Result:** `pcd_games_clean`, with 47,164 games, of which 14,739 support Simplified Chinese.
 
