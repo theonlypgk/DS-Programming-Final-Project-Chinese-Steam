@@ -47,20 +47,40 @@ jupyter: python3
 ### Data collection
 
 - The data come from the Steam Games Dataset ([FronkonGames, 2024](#fronkongames-2024), [2026](#fronkongames-2026)), which is free to use on Hugging Face under the MIT license. Each row is one game on Steam.
-- The project asks how many more reviews a game gets after adding Simplified Chinese, compared with games of the same genre that did not add it. This needs the same games at two dates, so two snapshots of the dataset are used.
-- The first snapshot is from 11 January 2024 (85,103 games) and the second from 20 June 2026 (125,855 games). The 2026 file has one extra column (`Discount`).
-- The online dataset keeps being updated, so a copy of both files is saved in the project repository. Every run then gives the same results.
+- Measuring how many more reviews a game gets after adding Simplified Chinese needs the same games at two dates, so two snapshots are used: 11 January 2024 (85,103 games) and 20 June 2026 (125,855 games).
+- Both files are saved in the project repository, because the online dataset keeps being updated.
 
 ### Data wrangling
 
-- The raw dataset does not say how many players a game has or when it added Simplified Chinese, so it cannot answer the research questions directly.
-- No better open dataset was found, so both gaps are filled from the two snapshots. The number of reviews is used to measure reach. A game that had no Chinese in 2024 but has Simplified Chinese in 2026 is counted as having added it.
-- 11 columns are kept and the other 29 are dropped. The reasons are listed in @tbl-kept and @tbl-dropped in the Appendix.
+- The raw dataset does not say how many players a game has or when it added Simplified Chinese. Reach is therefore measured by the number of reviews, and a game that had no Chinese in 2024 but has Simplified Chinese in 2026 is counted as having added it.
+- 11 columns are kept and the other 29 are dropped, for the reasons in @tbl-kept and @tbl-dropped.
+- About a third of the games were on sale on the day of the 2026 snapshot, so their normal price is calculated from the discount (e.g. Hades at \$7.49 with 70% off normally costs about \$25).
+- Each game gets one genre, the tag with the most player votes among Action, Adventure, Casual, Massively Multiplayer, RPG, Racing, Simulation, Sports and Strategy.
+- Price, release year and number of other languages are put into ranges, so that each game has enough similar games to be compared with.
 
 ### Understanding the data
 
-- No game appears twice in either file, so each row can be treated as one game.
-- Reviews, languages, release date and price have no missing values. Some games have no tags or genres, so they cannot be given a genre.
+- No game appears twice in either file. Reviews, languages, release date and price have no missing values, but some games have no tags or genres, so they cannot be given a genre.
+
+### Data cleaning
+
+Games that cannot be compared fairly are removed in seven steps (@tbl-cleaning).
+
+| Step | Reason | 2024 | 2026 |
+|:-----------------------------|:---------------------------------|------:|-------:|
+| All games | | 85,103 | 125,855 |
+| 1. Remove games made for China first | Chinese is their original language and not a translation. | 81,955 | 121,228 |
+| 2. Remove Early Access games | Players have not reviewed the finished game yet. | 72,055 | 110,107 |
+| 3. Remove games with fewer than 10 reviews | Going from 3 to 6 reviews would already count as 100% more. | 36,707 | 50,160 |
+| 4. Remove games younger than 12 months | They had little time to collect reviews. | 34,650 | 49,838 |
+| 5. Remove games without a genre | There is no group to compare them with. | 33,441 | 48,371 |
+| 6. Remove games that list 100 or more languages | The studio most likely ticked every language on Steam without translating the game. | 33,441 | 47,932 |
+| 7. Remove games with only Traditional Chinese | They have Chinese but not the Simplified Chinese this project studies. | \<NA\> | 47,164 |
+
+: Number of games left after each cleaning step {#tbl-cleaning}
+
+- Step 7 shows \<NA\> for 2024, because this step is not applied to the 2024 file. All 2024 games with any Chinese are removed later, when the table for SQ2 is built.
+- Games made for China first are found by their languages and developer names, so a Chinese studio with an English name and an English release (e.g. Black Myth: Wukong) is still counted as a translated game.
 
 # SQ1: How much larger is the reach of games with Simplified Chinese, and in which genres? - 2.5 pages
 
@@ -135,6 +155,12 @@ jupyter: python3
 {{< pagebreak >}}
 
 # Appendix - 1 page {.unnumbered}
+
+```{=typst}
+// Number the tables of the Appendix A1, A2, ...
+#counter(figure.where(kind: "quarto-float-tbl")).update(0)
+#set figure(numbering: n => "A" + str(n))
+```
 
 | Columns kept | Reason |
 |:-----------------|:---------------------------------|
