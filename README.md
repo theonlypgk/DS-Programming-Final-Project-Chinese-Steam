@@ -194,14 +194,14 @@ Step 7 shows \<NA\> for 2024, because it is not applied to that file. All 2024 g
 
 ### 3.2 Build the SQ2 panel
 
-Most games keep collecting reviews over time with or without Chinese, so growth alone does not show that Chinese helped. We therefore follow the same games from 2024 to 2026, and compare the games that added Simplified Chinese with the games that did not.
+Most games keep collecting reviews with or without Chinese, so growth alone does not show that Chinese helped. The same games are therefore followed from 2024 to 2026, to compare those that added Simplified Chinese with those that did not.
 
-1. We start with the cleaned 2024 games that had no Chinese yet, because only these games can add it.
-2. We find the same games in the 2026 snapshot. Their price, genre, year and number of languages are taken from 2024, because we want to describe each game before it added Chinese.
-3. We remove games that list 100 or more languages in 2026, because they most likely ticked every language on Steam without translating (3.1). We also remove games with 0 reviews in 2026: they had at least 10 in 2024, so they were most likely taken off Steam.
-4. We compare the language lists of the two years to see which languages each game added. Studios often add Chinese together with other languages, so we also count those. This lets SQ2 compare games that added a similar number of languages.
-5. We compute the growth of each game in percent, because 100 new reviews are a lot for a small game and almost nothing for a game with a million reviews.
-6. We also compute the new reviews per month between the two dates, because the reviews a game already had in 2024 cannot come from a language it added later.
+1. Start with the cleaned 2024 games that had no Chinese, because only they can add it.
+2. Find the same games in the 2026 snapshot. Their price, genre, year and number of languages come from 2024, so that each game is described as it was before adding Chinese.
+3. Remove games that list 100 or more languages in 2026 (3.1), and games with 0 reviews in 2026. The second group had at least 10 reviews in 2024, so they were most likely taken off Steam.
+4. Compare the language lists of the two years to find the languages each game added. Other languages are counted too, because studios often add them together with Chinese.
+5. Compute the growth of each game in percent, because 100 new reviews are a lot for a small game and almost nothing for a game with a million reviews.
+6. Compute the new reviews per month between the two dates, because the reviews from before 2024 cannot come from a language added later.
 
 **Result:** `pcd_sq2_panel`, with 22,597 games, of which 321 added Simplified Chinese.
 
