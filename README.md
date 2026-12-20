@@ -237,3 +237,60 @@ Before building a model, we looked at how the data is distributed and at the raw
 | [Share of games with Chinese by year, price and number of other languages](outputs/eda/4_1_3_share_with_chinese_by_year_price_languages.png) | 4.1.3 |
 | [Median reviews with and without Chinese, by genre](outputs/eda/4_1_4_reviews_with_vs_without_chinese.png) | 4.1.4 |
 | [Median growth by number of other languages added](outputs/eda/4_2_2_review_growth_by_language_added.png) | 4.2.2 |
+
+## 5. Data modelling
+
+**Linear regression** is used to compare similar games, because the 251% more reviews of games with Chinese in section 4 is not a fair comparison: these games are also newer, more expensive and translated into more languages.
+
+| | Compared games | Kept similar |
+|---|---|---|
+| SQ1 | with and without Chinese | genre, release year, price, number of other languages |
+| SQ2 | added and did not add Chinese after January 2024 | the same as SQ1, plus the reviews in 2024 and the number of other languages added |
+| SQ3 | the SQ1 and SQ2 results of each genre | no new model |
+
+**Unit.** All results are in **reviews per month**, because SQ1 covers the whole life of a game while SQ2 covers only the 29 months between the two snapshots. SQ1 divides all reviews by the months since release, and SQ2 divides the new reviews by the months between the two dates.
+
+**Steps for SQ1 and SQ2**
+
+1. **Train/test split:** 80% of the games train the model and 20% are kept aside to test it.
+2. **Train:** one model for all genres and one per genre. SQ2 also has a model for the number of languages added, because studios often add Chinese together with others.
+3. **Evaluate:** the models predict the reviews of the test games, which they have never seen. A model passes when it predicts new games about as well as the training games. Both models for all genres pass, but in SQ1 those of Massively Multiplayer and Sports do not.
+4. **Result:** the models give the % of extra reviews per month that goes with Chinese.
+
+### 5.1 SQ1: How much larger is the reach of games with Simplified Chinese, and in which genres?
+
+**Method.** Games with Chinese are compared with similar games without it, first for all genres and then per genre.
+
+The table shows the reviews per month of a game with Chinese when a similar game without it gets 10.
+
+| Genre | Without Chinese | With Chinese | Difference |
+|---|---:|---:|---:|
+| **All genres** | 10 | **20** | +101% |
+| Casual | 10 | 25 | +151% |
+| Strategy | 10 | 24 | +136% |
+| RPG | 10 | 22 | +123% |
+| Simulation | 10 | 22 | +117% |
+| Adventure | 10 | 21 | +108% |
+| Action | 10 | 14 | +45% |
+
+**Result**
+- Games with Chinese get about twice as many reviews per month. The gain is largest in Casual and Strategy and smallest in Action.
+- Racing, Sports and Massively Multiplayer have no clear result, because each has fewer than 1,000 games and a few popular ones can change it. In Racing, for example, the gain falls from 39% to 19% without the 10 most popular games with Chinese.
+
+### 5.2 SQ2: Does adding Simplified Chinese after launch still increase reach, and in which genres?
+
+**Method.** Games that had no Chinese in January 2024 and added it by June 2026 are compared with similar games that did not add it. Only the new reviews between the two dates count, so 2,422 games without any new review are left out (2 of them added Chinese).
+
+The table shows the new reviews per month by number of other languages added, when a similar game that added no language gets 10.
+
+| Other languages added | With Chinese | Without Chinese |
+|---|---:|---:|
+| 0 | 16 | 10 |
+| 1-4 | **24** | 17 |
+| 5 or more | 23 | 23 |
+
+**Result**
+- A late translation may still help: games that added Chinese get **33% more** new reviews per month than similar ones (about 13 vs 10).
+- Chinese with 1-4 other languages looks like the most efficient choice. It goes with more reviews than Chinese alone (24 vs 16) or the same number of languages without Chinese (24 vs 17), while 5 or more bring no further gain.
+- No genre has a firm answer, because too few games in each added Chinese. The genre results are therefore only used together with SQ1 in 5.3.
+
