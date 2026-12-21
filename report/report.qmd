@@ -177,7 +177,7 @@ The predicted and real reviews of the test games are shown in @fig-sq1-test and 
 `#v(-6pt)`{=typst}
 
 - The model fits new games as well as those it learned from, as R2 is 0.32 on both (@tbl-sq1-test-genre).
-- MM and Sports fail this check, because their R2 drops on the test games (0.42 to 0.09 and 0.32 to 0.13). This may be because players pick them for reasons the data does not show, e.g. to play with friends in MM, or for the official licence of a real league in Sports.
+- MM and Sports fail this check, because their R2 drops on the test games (0.42 to 0.09 in MM and 0.32 to 0.13 in Sports). This may be because players pick them for reasons the data does not show, e.g. to play with friends in MM, or for the official license of a real league in Sports.
 
 ### All genres
 
@@ -229,7 +229,7 @@ show(table, "")
 
 `#v(-4pt)`{=typst}
 
-- Five genres gain the most, from 108% in Adventure to 151% in Casual. For their developers, this is a strong reason to support Chinese.
+- Five genres gain the most, from 108% in Adventure to 151% in Casual. For their developers, this is a strong reason to translate their game into Chinese.
 - Action gains only 45%, possibly because it needs less reading. In MM, Sports and Racing, the black lines cross 20%, which leaves their gain uncertain.
 ::::
 
@@ -511,7 +511,7 @@ Markdown(show(table, "Genre").data.replace("|:---|---:|---:|---:|", "|:" + "-" *
 
 :::
 
-`#v(-10pt)`{=typst}
+{{< pagebreak >}}
 
 ::: {.block sticky=true below="6pt"}
 **Observation:**
@@ -552,6 +552,8 @@ The project can be extended in three ways:
 - Monthly snapshots, to compare the reviews of a game before and after it adds Chinese.
 - Dates of updates and sales, to separate their effect from that of Chinese.
 - Translation costs, to check whether the gain is worth the price.
+
+{{< pagebreak >}}
 
 # Life cycle reflection
 
