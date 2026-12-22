@@ -72,7 +72,7 @@ def show(table, first):
 
 - The data come from the Steam Games Dataset ([FronkonGames, 2024](#fronkongames-2024), [2026](#fronkongames-2026)), which is free to use on Hugging Face under the MIT license. Each row is one game on Steam.
 - Measuring how many more reviews a game gets after adding Simplified Chinese needs the same games at two dates, so two snapshots are used: 11 January 2024 (85,103 games) and 20 June 2026 (125,855 games).
-- Both files are saved in the project repository, because the online dataset keeps being updated.
+- Both files are downloaded in fixed versions, because the online dataset keeps being updated.
 
 ### Data wrangling
 
@@ -518,7 +518,7 @@ Markdown(show(table, "Genre").data.replace("|:---|---:|---:|---:|", "|:" + "-" *
 :::
 
 - In Casual, Strategy and Simulation, even the lowest gain of having Chinese is above the highest gain of adding it later (e.g. 128% vs 93% in Casual). This may be because a game gets most of its attention at release, which SQ1 includes but SQ2 mostly does not. Therefore, Chinese should be ready at launch to reach the most players.
-- In RPG, Adventure and Action, the two ranges overlap, so adding Chinese later may also help. However, too few games did this to confirm it, so launch is still the safer plan.
+- In RPG, Adventure and Action, the two ranges overlap, so adding Chinese later may also help. However, too few games did this to confirm it, so translating at launch is still the safer plan.
 
 ## Conclusion
 
@@ -532,6 +532,7 @@ Markdown(show(table, "Genre").data.replace("|:---|---:|---:|---:|", "|:" + "-" *
 - Reviews come from players of all languages, so the share of Chinese players is unknown.
 - Chinese studios with an English name and release are still counted as translated games.
 - The day a game added Chinese is unknown, so its growth may have started before that day.
+- SQ1 does not show when a game added Chinese. However, games that added it after launch gain less (33% vs 101%), so the gap between translating at launch and later likely remains.
 - SQ2 is less certain than SQ1, because only 321 games added Chinese after January 2024.
 - Marketing budget, studio size and quality are not in the data, but may explain part of SQ1.
 - Updates, sales and promotion are not in the data, but may explain part of SQ2.
@@ -654,7 +655,6 @@ The tasks of each member are shown in the table below. The numbers in brackets a
 
 # References {.unnumbered}
 
-- [Anthropic. (2026).]{#anthropic-2026} [*Claude Opus 5.5*](https://claude.ai) [Large language model].
 - [Ethnologue. (2025).]{#ethnologue-2025} [*Number of native speakers of the most spoken languages worldwide in 2025*](https://de.statista.com/statistik/daten/studie/674488/umfrage/sprachen-weltweit-mit-den-meisten-muttersprachlern) [Data set]. Statista.
 - [Felderer, B., Sand, M., & Bruch, C. (2022).]{#felderer-2022} [*Sample size calculation for complex sampling designs*](https://doi.org/10.15465/gesis-sg_en_042) (GESIS Survey Guidelines, Version 1.0). GESIS – Leibniz Institute for the Social Sciences.
 - [FronkonGames. (2024).]{#fronkongames-2024} [*Steam games dataset*](https://huggingface.co/datasets/FronkonGames/steam-games-dataset/tree/aefdeb1ff1a739b92ac5338682cc2610a0328505) (Version aefdeb1) [Data set]. Hugging Face.

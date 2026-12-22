@@ -417,7 +417,7 @@ The table shows the % of extra reviews per month of games that have Chinese (SQ1
 ### Answer to the main question
 
 - **Support:** a Steam game should support Simplified Chinese, best from the launch. Games with Chinese get about 20 reviews per month vs 10 for similar games without it (+101%), while games that added it later get about 13 (+33%, from +10% to +61%).
-- **Genres:** the launch is clearly better for Casual, Strategy and Simulation. Adding it later may also help in RPG, Adventure and Action, but too few games did this to confirm it. Racing, Sports and Massively Multiplayer have too few games to tell.
+- **Genres:** translating at launch is clearly better for Casual, Strategy and Simulation. Adding it later may also help in RPG, Adventure and Action, but too few games did this to confirm it. Racing, Sports and Massively Multiplayer have too few games to tell.
 - **Later translation:** a studio that cannot afford Chinese at launch can add it later, best with 1-4 other languages (about 24 new reviews per month vs 10 for a similar game that added none). With 5 or more the result is about the same (23), but every extra language costs money.
 - **Certainty:** the gain is not guaranteed and may depend on how much players have to read. Chinese goes with more reviews, but the data does not show updates, sales or promotion, so it cannot prove that Chinese is the cause.
 
@@ -469,6 +469,7 @@ Section numbers follow the notebook.
 | 4.2.1 | Few games added Chinese after January 2024, so the SQ2 results are less certain than those of SQ1. |
 | 5.1.4 | Games with Chinese may also be better funded or better made, because the data has no marketing budget, studio size or game quality. The result therefore cannot show that Chinese causes the extra reviews. |
 | 5.2.4 | Part of the gain after adding Chinese may come from a big update, a sale or promotion at the same time, because the data does not show what else a studio did. |
+| 5.3 | SQ1 does not show when a game added Chinese. However, games that added it after launch gain less (33% vs 101%), so the gap between translating at launch and later likely remains. |
 | 5.3 | The data has no translation costs, so a studio still has to compare the advice with the price of its own translation. |
 
 ## Team and contributions
