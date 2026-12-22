@@ -36,6 +36,10 @@ data/raw/                              the two input files (Git LFS), never chan
 outputs/tables/                        stage 3: output tables as csv (read back by stages 4-5)
 outputs/eda/                           stage 4: EDA tables and figures
 outputs/results/                       stage 5: result tables and figures
+outputs/models/                        stage 5: fitted models saved for the app
+app/                                   stage 6: interactive app (Streamlit), see 6.3
+tests/                                 tests of the app: its numbers must equal outputs/results/
+.streamlit/                            look of the app
 report/                                report, reflections, slides
 _quarto.yml                            settings to build the report
 ```
@@ -409,6 +413,32 @@ The working pilot is the notebook `scripts/steam_chinese_analysis.ipynb`: *Run A
 | Add the dates of big updates and sales. | Games that added Chinese can be compared with games that had a similar update or sale. |
 | Add the cost of a translation, e.g. from the number of words in the game. | A studio can see whether the extra reach is worth the price. |
 | Run SQ2 again when more games have added Chinese. | The results per genre become more certain. |
+
+### 6.3 Interactive app (bonus)
+
+The app lets a studio use the results without the notebook. It has three pages:
+
+| Page | What a studio does |
+|---|---|
+| Estimator | Enters its game (genre, price, other languages, and for a released game its year and reviews) and gets the advice, the typical reviews per month with and without Chinese, and similar games on Steam. |
+| Explorer | Filters the cleaned games and compares those with and without Chinese, and sees the advice for each genre. |
+| Method | Reads how the numbers were found and what they cannot tell. |
+
+The app does not train any model. It loads the models that section 5 saves in `outputs/models/`, so it shows the same numbers as this report. The tests in `tests/` check this.
+
+**Run it on your computer** (after steps 1-3 above), in the project folder:
+
+**Windows**
+```
+.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
+```
+
+**Mac**
+```
+.venv/bin/python -m streamlit run app/streamlit_app.py
+```
+
+The app opens in the browser. To run the tests, install `tests/requirements.txt` the same way as in step 3, then run `python -m pytest tests`.
 
 ---
 
