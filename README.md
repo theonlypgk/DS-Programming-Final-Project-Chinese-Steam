@@ -5,6 +5,7 @@ DATA2010 Data Science Programming, final project.
 - **Question:** should a Steam game support Simplified Chinese, for which genres, and when?
 - **Data:** two snapshots of the Steam catalogue (2024-01-11 and 2026-06-20; FronkonGames, 2024, 2026).
 - **Approach:** reach = number of reviews. Both questions are answered in reviews per month. SQ1 compares games with and without Simplified Chinese; SQ2 compares games that added Simplified Chinese after launch with games that did not.
+- **App (bonus):** https://chinese-for-steam-games.streamlit.app, for studios to use the results without the notebook (see [6.3](#63-interactive-app-bonus)).
 
 The notebook `scripts/steam_chinese_analysis.ipynb` has the same sections as this file.
 
@@ -125,7 +126,7 @@ open report/report.pdf
 
 ## Step 6. Run the bonus app
 
-The app only needs steps 1-3, because the models and tables it reads are already in `outputs/`. Its three pages are described in [6.3](#63-interactive-app-bonus).
+The app is online at https://chinese-for-steam-games.streamlit.app, so this step is only needed to run it on your computer. It only needs steps 1-3, because the models and tables it reads are already in `outputs/`. Its three pages are described in [6.3](#63-interactive-app-bonus).
 
 1. Run in the same terminal as step 3:
 
@@ -444,6 +445,8 @@ The working pilot is the notebook `scripts/steam_chinese_analysis.ipynb`: *Run A
 | Run SQ2 again when more games have added Chinese. | The results per genre become more certain. |
 
 ### 6.3 Interactive app (bonus)
+
+**Open the app:** https://chinese-for-steam-games.streamlit.app
 
 The app lets a studio use the results without the notebook. It has three pages:
 
