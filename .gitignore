@@ -1,3 +1,7 @@
+# Raw data: downloaded by the notebook, too large for git
+data/raw/*.csv
+data/raw/*.part
+
 # Virtual environment
 .venv/
 
