@@ -42,4 +42,5 @@ def test_the_test_result_of_every_genre_is_listed(page):
 
 def test_the_page_links_to_the_project_and_credits_the_dataset(text):
     assert core.REPO_URL in text and core.NOTEBOOK_URL in text and core.DATASET_URL in text
+    assert "https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam" in text  # the team's final repo
     assert "FronkonGames" in text and "MIT" in text

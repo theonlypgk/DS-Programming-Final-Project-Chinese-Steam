@@ -13,8 +13,8 @@ import pandas as pd
 from statsmodels.iolib.smpickle import load_pickle
 
 ROOT = Path(__file__).resolve().parent.parent
-# The project's repo, linked from the app. Switch to the new repo in this one place when the project moves (Day 6).
-REPO_URL = "https://github.com/theonlypgk/data2010-steam-chinese"
+# The project's repo, linked from the app. Change it only here if the project moves again.
+REPO_URL = "https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam"
 NOTEBOOK_URL = f"{REPO_URL}/blob/main/scripts/steam_chinese_analysis.ipynb"
 DATASET_URL = "https://huggingface.co/datasets/FronkonGames/steam-games-dataset"
 
