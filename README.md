@@ -490,7 +490,7 @@ Claude (Anthropic, 2026) was the only AI tool used in this project, and all memb
 - **Data modelling:** Reorganize the approach of SQ2 and explain it step by step, because the team was confused about how the ranges of languages added and the genres fit together.
 - **Code:** Check the quality of the code and to debug it, so that logic errors could be found and fixed.
 - **Report:** Explain how and help to takes tables and graphs directly from the notebook's results into Quarto, because the team had only used Overleaf before.
-- **Bonus app:** Suggest platforms for the app, brainstorm its main features and help design its pages, because the team was new to Streamlit.
+- **Bonus app:** Brainstorm the app's main features and help design its pages, because the team was new to Streamlit.
 
 ## References
 
