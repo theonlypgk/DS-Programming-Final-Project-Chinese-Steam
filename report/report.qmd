@@ -565,7 +565,7 @@ The project can be extended in three ways:
 #### Data collection {.unnumbered}
 
 - Two snapshots of the Steam Games Dataset are collected (January 2024 and June 2026), because the reviews of each game are needed before and after it added Chinese.
-- Both files are saved in the repository, so that the results stay the same if the dataset is updated.
+- The notebook downloads one fixed version of each file, so that the results stay the same if the dataset is updated.
 
 #### Data processing {.unnumbered}
 
@@ -588,6 +588,9 @@ The project can be extended in three ways:
 
 - The working pilot is the notebook, where one run goes from the raw data to the advice.
 - The advice is written separately for new and released games, followed by possible extensions.
+- A web app (bonus) is built with Streamlit, because a studio can then use the results without opening the notebook.
+- The app has three pages: Estimator gives advice for one game, Explorer compares real games with and without Chinese, and Method explains the numbers and their limits.
+- The app loads the models saved by the notebook and does not train them again, therefore it shows the same results as this report.
 
 {{< pagebreak >}}
 
@@ -610,7 +613,7 @@ The tasks of each member are shown in the table below. The numbers in brackets a
 |                                |                              | - SQ3 conclusion                                                               |
 |                                |                              | - Quarto report                                                                |
 +--------------------------------+------------------------------+--------------------------------------------------------------------------------+
-| Trần Chí Minh                  | Repository and README        | - Repository setup (requirements, Git LFS tracking, output folders)            |
+| Trần Chí Minh                  | Repository and README        | - Repository setup (requirements, output folders)                              |
 |                                |                              | - README                                                                       |
 |                                |                              | - SQ2 panel and saved tables (3.2-3.3)                                         |
 |                                |                              | - Presentation slides                                                          |
@@ -627,7 +630,6 @@ The tasks of each member are shown in the table below. The numbers in brackets a
 +--------------------------------+------------------------------+--------------------------------------------------------------------------------+
 | Khúc Nhật Minh                 | Data collection, EDA and     | - Data collection (2) and data README                                          |
 |                                | SQ2                          | - Project folder structure                                                     |
-|                                |                              | - Raw data with Git LFS                                                        |
 |                                |                              | - EDA (4.2)                                                                    |
 |                                |                              | - SQ2 models for all genres (5.2-5.2.3A)                                       |
 |                                |                              | - Model deployment (6)                                                         |

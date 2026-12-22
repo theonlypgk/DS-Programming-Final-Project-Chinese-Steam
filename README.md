@@ -37,10 +37,10 @@ outputs/tables/                        stage 3: output tables as csv (read back 
 outputs/eda/                           stage 4: EDA tables and figures
 outputs/results/                       stage 5: result tables and figures
 outputs/models/                        stage 5: fitted models saved for the app
-app/                                   stage 6: interactive app (Streamlit), see 6.3
+app/                                   stage 6: interactive app (Streamlit), run in step 6, described in 6.3
 tests/                                 tests of the app: its numbers must equal outputs/results/
 .streamlit/                            look of the app
-report/                                report, reflections, slides
+report/                                report and reflections
 _quarto.yml                            settings to build the report
 ```
 
@@ -121,6 +121,37 @@ start report\report.pdf
 export QUARTO_PYTHON="$PWD/.venv/bin/python"
 quarto render
 open report/report.pdf
+```
+
+## Step 6. Run the bonus app
+
+The app only needs steps 1-3, because the models and tables it reads are already in `outputs/`. Its three pages are described in [6.3](#63-interactive-app-bonus).
+
+1. Run in the same terminal as step 3:
+
+   **Windows**
+   ```
+   .venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
+   ```
+
+   **Mac**
+   ```
+   .venv/bin/python -m streamlit run app/streamlit_app.py
+   ```
+
+2. If the terminal asks for an email, press Enter to skip it. The app then opens in the browser. If it does not, open `http://localhost:8501`.
+3. Keep the terminal open while using the app. To stop the app, press *Ctrl + C* in the terminal (Windows and Mac).
+
+To run the tests of the app (optional), stop the app first and run:
+
+**Windows**
+```
+.venv\Scripts\python.exe -m pytest tests
+```
+
+**Mac**
+```
+.venv/bin/python -m pytest tests
 ```
 
 ## How to read the notebook
@@ -424,20 +455,6 @@ The app lets a studio use the results without the notebook. It has three pages:
 
 The app does not train any model. It loads the models that section 5 saves in `outputs/models/`, so it shows the same numbers as this report. The tests in `tests/` check this.
 
-**Run it on your computer** (after steps 1-3 above), in the project folder:
-
-**Windows**
-```
-.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
-```
-
-**Mac**
-```
-.venv/bin/python -m streamlit run app/streamlit_app.py
-```
-
-The app opens in the browser. To run the tests, run `python -m pytest tests` with the same Python (Windows: `.venv\Scripts\python.exe`, Mac: `.venv/bin/python`).
-
 ---
 
 ## Limitations
@@ -461,14 +478,20 @@ Section numbers follow the notebook.
 | Phung Gia Khanh | Team leader | Business understanding (1), data cleaning 3.1.1-3.1.4, SQ2 models by languages added and by genre (5.2.2B-5.2.3C), SQ3 conclusion, Quarto report |
 | Dinh Khai Hung | Data cleaning and SQ1 | Data cleaning 3.1.5-3.1.8, plan of section 5 (data modelling) and guidance of the team in all its steps, SQ1 genre models and results (5.1.3B-5.1.4), development of the bonus app |
 | Tran Minh Phu | EDA and SQ1 | Notebook setup, EDA 4.1, SQ1 train/test split, training and evaluation (5.1.1-5.1.3), references |
-| Tran Chi Minh | Repository and README | Repository setup (requirements, Git LFS tracking, output folders), README, SQ2 panel and saved tables (3.2-3.3), presentation slides |
-| Khuc Nhat Minh | Data collection, EDA and SQ2 | Data collection (2) and data README, project folder structure, raw data with Git LFS, EDA 4.2, SQ2 models for all genres (5.2-5.2.3A), model deployment (6) |
+| Tran Chi Minh | Repository and README | Repository setup (requirements, output folders), README, SQ2 panel and saved tables (3.2-3.3), presentation slides |
+| Khuc Nhat Minh | Data collection, EDA and SQ2 | Data collection (2) and data README, project folder structure, EDA 4.2, SQ2 models for all genres (5.2-5.2.3A), model deployment (6) |
 
 ## Use of AI tools
 
-## References
+Claude (Anthropic, 2026) was the only AI tool used in this project, and all members used it.
 
-Anthropic. (2026). *Claude Opus 5.5* [Large language model]. https://claude.ai
+- **Data processing:** Confirm the data wrangling and cleaning steps, because the raw files had to be fixed before they could be used.
+- **Data modelling:** Reorganize the approach of SQ2 and explain it step by step, because the team was confused about how the ranges of languages added and the genres fit together.
+- **Code:** Check the quality of the code and to debug it, so that logic errors could be found and fixed.
+- **Report:** Explain how and help to takes tables and graphs directly from the notebook's results into Quarto, because the team had only used Overleaf before.
+- **Bonus app:** Suggest platforms for the app, brainstorm its main features and help design its pages, because the team was new to Streamlit.
+
+## References
 
 Ethnologue. (2025). *Number of native speakers of the most spoken languages worldwide in 2025* [Data set]. Statista. https://de.statista.com/statistik/daten/studie/674488/umfrage/sprachen-weltweit-mit-den-meisten-muttersprachlern
 
