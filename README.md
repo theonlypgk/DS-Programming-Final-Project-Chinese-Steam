@@ -436,7 +436,7 @@ The app does not train any model. It loads the models that section 5 saves in `o
 .venv/bin/python -m streamlit run app/streamlit_app.py
 ```
 
-The app opens in the browser. To run the tests, install `tests/requirements.txt` the same way as in step 3, then run `python -m pytest tests`.
+The app opens in the browser. To run the tests, run `python -m pytest tests` with the same Python (Windows: `.venv\Scripts\python.exe`, Mac: `.venv/bin/python`).
 
 ---
 
