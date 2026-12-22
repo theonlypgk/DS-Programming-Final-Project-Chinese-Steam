@@ -1,3 +1,0 @@
-# For running the tests: the app's packages plus pytest.
--r ../app/requirements.txt
-pytest==9.2.0
