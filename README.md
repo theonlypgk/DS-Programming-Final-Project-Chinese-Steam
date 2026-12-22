@@ -32,7 +32,7 @@ The notebook `scripts/steam_chinese_analysis.ipynb` has the same sections as thi
 scripts/steam_chinese_analysis.ipynb   all the code
 requirements.txt                       exact package versions
 data/README.md                         description of the dataset
-data/raw/                              the two input files (Git LFS), never changed
+data/raw/                              the two input files, downloaded by the notebook, never changed
 outputs/tables/                        stage 3: output tables as csv (read back by stages 4-5)
 outputs/eda/                           stage 4: EDA tables and figures
 outputs/results/                       stage 5: result tables and figures
@@ -51,30 +51,28 @@ You need [Git](https://git-scm.com) and [VS Code](https://code.visualstudio.com)
 ## Step 1. Install the tools (once per computer)
 
 1. Open VS Code and click *Terminal → New Terminal*.
-2. Install Git LFS (downloads the large data files), Python 3.13 and Quarto (builds the report).
+2. Install Python 3.13 and Quarto (builds the report).
 
    **Windows** (if a question appears, type `Y` and press Enter)
    ```
-   winget install GitHub.GitLFS
    winget install Python.Python.3.13
    winget install Posit.Quarto
    ```
 
    **Mac** (needs [Homebrew](https://brew.sh))
    ```
-   brew install git-lfs python@3.13
+   brew install python@3.13
    brew install --cask quarto
    ```
 
 3. Click the *Extensions* icon on the left of VS Code, then search for and install **Python** and **Jupyter** (both by Microsoft).
 4. Close VS Code completely and open it again, so that it finds the new tools.
 
-## Step 2. Download the project (about 660 MB)
+## Step 2. Download the project (about 55 MB)
 
 1. Click *Terminal → New Terminal* and run (Windows and Mac):
    ```
    cd ~
-   git lfs install
    git clone https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam.git steam-project
    ```
 
@@ -105,7 +103,7 @@ python3.13 -m venv .venv
 
 1. In the file list on the left, open `scripts` → `steam_chinese_analysis.ipynb`.
 2. Click *Select Kernel* (top right) → *Python Environments* → `.venv`. If `.venv` is not in the list, press *Ctrl + Shift + P* (Mac: *Cmd + Shift + P*), choose *Developer: Reload Window*, then select the kernel again.
-3. Click *Run All* (top). It takes about one minute, and every cell should finish without an error.
+3. Click *Run All* (top). It takes about one minute, and every cell should finish without an error. The first run also downloads the two raw files (about 650 MB) into `data/raw/`, which can take a few minutes on a slow connection. If the download stops, run the download cell again.
 
 ## Step 5. Build the report
 
@@ -153,7 +151,7 @@ Only a small part of the players writes a review, so 8 reviews per month stand f
 
 The data come from the Steam Games Dataset by FronkonGames (Hugging Face `FronkonGames/steam-games-dataset`, MIT license), which has one row per game. Two snapshots are used, January 2024 and June 2026, because measuring the extra reviews needs the languages and reviews of each game before and after it added Chinese.
 
-Both files are saved in `data/raw/`, because the online dataset keeps being updated and the results must stay the same on every run. Details are in [data/README.md](data/README.md).
+The notebook downloads both files into `data/raw/` from one fixed version of the dataset each and checks every file's SHA-256 checksum, because the online dataset keeps being updated and the results must stay the same on every run. Details are in [data/README.md](data/README.md).
 
 | | 2024 snapshot | 2026 snapshot |
 |---|---|---|

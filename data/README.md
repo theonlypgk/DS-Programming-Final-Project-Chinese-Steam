@@ -12,7 +12,7 @@
 | `raw/games_2026.csv` | 2026 snapshot, taken on 2026-06-20 (after adding Chinese) | `52ba62abfa707a2fa31f4d147c2777a9d9fbd2da` | 125,855 | 40 | 401 MB |
 | `raw/games_2024.csv` | 2024 snapshot, taken on 2024-01-11 (before adding Chinese) | `aefdeb1ff1a739b92ac5338682cc2610a0328505` | 85,103 | 39 | 257 MB |
 
-- The files are larger than GitHub's 100 MB limit → stored with Git LFS (`git lfs pull` downloads them).
+- The files are larger than GitHub's 100 MB limit → not stored in git. The download cell at the top of the notebook gets them from the dataset commits above and checks each file's SHA-256 checksum.
 - The 2024 snapshot has no `Discount` column.
 
 ## Variables
