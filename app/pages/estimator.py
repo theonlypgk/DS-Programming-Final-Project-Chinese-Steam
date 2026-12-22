@@ -10,13 +10,13 @@ import streamlit as st
 import core
 from cached import GREY, TEXT, blue, load_models, load_tables
 
-# What to show for each advice of the report: the box, its icon, the title and the explanation.
+# What to show for each advice code of the report: the box, its icon, the title and the explanation.
 ADVICE = {
-    "translate at launch": (
+    "launch": (
         st.success, "✅", "Translate at launch",
         "Even in the low case, games of this genre with Chinese get clearly more reviews than similar games without it. "
         "Adding Chinese after launch brought less."),
-    "translate at launch, later may also help": (
+    "both": (
         st.success, "✅", "Translate at launch, later may also help",
         "Even in the low case, games of this genre with Chinese get clearly more reviews than similar games without it. "
         "Adding Chinese after launch may bring as much, but that result is less certain."),

@@ -110,9 +110,9 @@ def test_ranges_of_the_language_choices_are_the_ones_in_the_report(tables):
 
 # ADVICE: the SQ3 answer for a genre (notebook 5.3).
 
-@pytest.mark.parametrize("genre, expected", [("Casual", "translate at launch"),
-                                             ("RPG", "translate at launch, later may also help"),
-                                             ("Action", "translate at launch, later may also help"),
+@pytest.mark.parametrize("genre, expected", [("Casual", "launch"),
+                                             ("RPG", "both"),
+                                             ("Action", "both"),
                                              ("Sports", "not enough data"),
                                              ("Massively Multiplayer", "not enough data")])
 def test_advice_for_a_genre_is_the_one_in_the_report(tables, genre, expected):
@@ -188,11 +188,11 @@ def test_advice_table_shows_the_numbers_of_the_report(tables):
     assert len(table) == 9
     assert table.loc["Casual"].to_dict() == {"With Chinese": "+151% (at least +128%)",
                                              "Added later": "+21% (at most +93%)",
-                                             "Advice": "Translate at launch"}
+                                             "Translate at": "launch"}
     assert table.loc["Simulation", "Added later"] == "-26% (at most +28%)"
 
 
 @pytest.mark.parametrize("genre", ["Massively Multiplayer", "Racing", "Sports"])
 def test_advice_table_shows_no_numbers_for_a_small_genre(tables, genre):
     assert core.advice_table(tables).loc[genre].to_dict() == {
-        "With Chinese": "unclear", "Added later": "too few games", "Advice": "Not enough data"}
+        "With Chinese": "unclear", "Added later": "too few games", "Translate at": "not enough data"}

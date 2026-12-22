@@ -88,8 +88,9 @@ def show_advice_table(tables):
     st.subheader("Advice for each genre")
     st.table(core.advice_table(tables))
     st.caption("Extra reviews per month compared with similar games without Chinese. \"With Chinese\" = games that have it, "
-               "\"Added later\" = games that added it after January 2024. A negative number comes from a few unusual games in a "
-               "small group. It does not mean that players avoid games with Chinese.")
+               "\"Added later\" = games that added it after January 2024. \"both\" = translate at launch, but adding Chinese later "
+               "may also help. A negative number comes from a few unusual games in a small group. It does not mean that players "
+               "avoid games with Chinese.")
 
 
 st.title("Explore the games")

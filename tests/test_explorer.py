@@ -69,7 +69,8 @@ def test_too_few_games_says_so_instead_of_showing_a_median(filters):
 def test_the_advice_of_all_genres_is_listed():
     table = open_page().table[0].value
     assert len(table) == 9
-    assert table.loc["RPG", "Advice"] == "Translate at launch, later may also help"
+    assert table.loc["RPG", "Translate at"] == "both"  # the codes of the report's 5.3 table
+    assert "\"both\" = translate at launch" in text_of(open_page())
 
 
 def test_the_genre_chart_warns_about_genres_with_too_few_games_for_advice():

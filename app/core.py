@@ -123,10 +123,14 @@ def load_tables(root=ROOT):
 
 
 def advice(tables, genre):
-    """Return the advice for a genre, as decided in the notebook (5.3), not computed again here."""
+    """Return the advice for a genre, as decided in the notebook (5.3), not computed again here.
+
+    One of the report's codes: "launch", "both" (launch, but adding it later may also help), "not a priority"
+    or "not enough data".
+    """
     if genre not in tables["advice"].index or genre == "All genres":
         raise ValueError(f"Unknown genre: {genre}")
-    return tables["advice"].loc[genre, "advice"]
+    return tables["advice"].loc[genre, "translate at"]
 
 
 PROFILE_COLUMNS = ["genre_group", "year_band", "price_tier", "n_other_langs_bin"]
@@ -173,5 +177,5 @@ def advice_table(tables):
         else:
             numbers = (f"{int(row['with Chinese']):+d}% (at least {int(row['lowest']):+d}%)",
                        f"{int(row['added later']):+d}% (at most {int(row['highest']):+d}%)")
-        rows[genre] = (*numbers, label[0].upper() + label[1:])
-    return pd.DataFrame.from_dict(rows, orient="index", columns=["With Chinese", "Added later", "Advice"])
+        rows[genre] = (*numbers, label)
+    return pd.DataFrame.from_dict(rows, orient="index", columns=["With Chinese", "Added later", "Translate at"])
