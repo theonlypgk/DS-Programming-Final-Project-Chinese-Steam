@@ -643,15 +643,15 @@ The tasks of each member are shown in the table below. The numbers in brackets a
 
 ## Phùng Gia Khánh {.unnumbered}
 
-Before this project, I kept noticing that China has a growing share in almost every field, including games, and it made me wonder how much Chinese matters to a game and whether it helps reach more players.
+Before this project, I kept noticing that China has a growing share in almost every field, including games, and it made me wonder whether Chinese helps a game reach more players.
 
-The raw data was not ready to use at first, so I had to wrangle it into a comparable form. Then, I handled the first cleaning steps, such as fixing data types and finding games made for China first.
+The raw data was not ready to use, so I had to wrangle it into a comparable form. Then, I handled the first cleaning steps, such as fixing data types and finding games made for China first.
 
-For SQ2, I built the models by the number of languages added and by genre. What surprised me is that adding Chinese with 5+ other languages brought no more reviews than with only 1-4. I also wanted to split these language ranges by genre, but each group had too few games. From this, I realized that an exciting idea and a huge dataset do not guarantee useful data, because despite starting with 125,855 games, we had only 321 usable ones that added Chinese later. For SQ3, I compared having Chinese at launch with adding it later, and found that launch is the best time for most games.
+For SQ2, I built the models by the number of languages added and by genre. I was surprised that adding Chinese with 5+ other languages brought no more reviews than with 1-4. I also wanted to split these ranges by genre, but we started with 125,855 games and only 321 usable ones added Chinese later, so each group was too small. Therefore, I compared the ranges for all genres together. For SQ3, I found that launch is the best time for most games.
 
-The Quarto report was the hardest part, because I had to fit our observations into ten pages and keep them clear.
+The Quarto report was the hardest part for me because I had to fit our observations into ten pages. I kept the two main insights for each graph and moved the R2 tables to the Appendix.
 
-After this project, I learned that I was too attached to my idea to consider whether every part of it was feasible, so in the next project I will focus more on details in the brainstorming phase.
+As team leader, I learned to agree on who edits which file, because a teammate and I changed the README at the same time and I had to fix a merge conflict. I was also too attached to my idea to check if every part was feasible, so next time I will focus on details when brainstorming.
 
 ## Trần Chí Minh {.unnumbered}
 
