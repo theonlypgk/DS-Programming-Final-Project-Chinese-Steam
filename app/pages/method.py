@@ -40,7 +40,7 @@ with st.expander("Test results for each genre"):
 st.subheader("What the numbers cannot tell you")
 st.markdown(
     "- **Cause.** The result does not prove that Chinese brings the extra reviews. Games with Chinese may also be better funded or "
-    "better made, and the data has no marketing budget, studio size or game quality.\n"
+    "better made, because marketing budget and studio size are not in the data and game quality is not controlled.\n"
     "- **Cost.** The data has no translation costs. Compare the advice with the price of your own translation.\n"
     "- **Players in China.** Steam does not publish sales or the language of each player, so it is unknown how many reviews come "
     "from Chinese players.\n"

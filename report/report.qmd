@@ -275,7 +275,7 @@ show(table, "Genre")
 - Games with Simplified Chinese get about twice as many reviews per month as similar games without it (+101%, about 20 vs 10).
 - The gain holds in five genres and is largest in Casual (151%). Action also gains (45%), but its lowest value falls below the 20% limit with six ranges. Therefore, a translation is a less certain choice for Action games.
 - However, the gain is not sure in Racing, Sports and MM, because their lowest values are below 0%. They have fewer than 1,000 games each, so a few games can change the result.
-- The data also has no marketing budget, studio size or game quality, so games with Chinese may also be better funded or better made. Therefore, the result shows that Chinese goes with more reviews, but it cannot show that Chinese causes them.
+- Marketing budget and studio size are not in the data, and game quality is not controlled, so games with Chinese may also be better funded or better made. Therefore, Chinese goes with more reviews, but the result cannot show that it causes them.
 
 # SQ2: Does adding Simplified Chinese after launch still increase reach, and in which genres?
 
@@ -534,7 +534,7 @@ Markdown(show(table, "Genre").data.replace("|:---|---:|---:|---:|", "|:" + "-" *
 - The day a game added Chinese is unknown, so its growth may have started before that day.
 - SQ1 does not show when a game added Chinese. However, games that added it after launch gain less (33% vs 101%), so the gap between translating at launch and later likely remains.
 - SQ2 is less certain than SQ1, because only 321 games added Chinese after January 2024.
-- Marketing budget, studio size and quality are not in the data, but may explain part of SQ1.
+- Marketing budget and studio size are not in the data, and game quality is not controlled, so they may explain part of SQ1.
 - Updates, sales and promotion are not in the data, but may explain part of SQ2.
 - Translation costs are not in the data, so a studio must compare the gain with the price.
 

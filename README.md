@@ -467,7 +467,7 @@ Section numbers follow the notebook.
 | 3.1.4 | Chinese studios are found by their languages and developer names, so one with an English name and an English release (e.g. Black Myth: Wukong) is still counted as a translated game. |
 | 3.2.1 | With only two snapshots, the exact day a game added Chinese is unknown, so part of its growth may have come before the translation. |
 | 4.2.1 | Few games added Chinese after January 2024, so the SQ2 results are less certain than those of SQ1. |
-| 5.1.4 | Games with Chinese may also be better funded or better made, because the data has no marketing budget, studio size or game quality. The result therefore cannot show that Chinese causes the extra reviews. |
+| 5.1.4 | Games with Chinese may also be better funded or better made, because marketing budget and studio size are not in the data and game quality is not controlled. The result therefore cannot show that Chinese causes the extra reviews. |
 | 5.2.4 | Part of the gain after adding Chinese may come from a big update, a sale or promotion at the same time, because the data does not show what else a studio did. |
 | 5.3 | SQ1 does not show when a game added Chinese. However, games that added it after launch gain less (33% vs 101%), so the gap between translating at launch and later likely remains. |
 | 5.3 | The data has no translation costs, so a studio still has to compare the advice with the price of its own translation. |
