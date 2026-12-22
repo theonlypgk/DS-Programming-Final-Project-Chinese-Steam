@@ -643,13 +643,61 @@ The tasks of each member are shown in the table below. The numbers in brackets a
 
 ## Phùng Gia Khánh {.unnumbered}
 
+Before this project, I kept noticing that China has a growing share in almost every field, including games, and it made me wonder how much Chinese matters to a game and whether it helps reach more players.
+
+The raw data was not ready to use at first, so I had to wrangle it into a comparable form. Then, I handled the first cleaning steps, such as fixing data types and finding games made for China first.
+
+For SQ2, I built the models by the number of languages added and by genre. What surprised me is that adding Chinese with 5+ other languages brought no more reviews than with only 1-4. I also wanted to split these language ranges by genre, but each group had too few games. From this, I realized that an exciting idea and a huge dataset do not guarantee useful data, because despite starting with 125,855 games, we had only 321 usable ones that added Chinese later. For SQ3, I compared having Chinese at launch with adding it later, and found that launch is the best time for most games.
+
+The Quarto report was the hardest part, because I had to fit our observations into ten pages and keep them clear.
+
+After this project, I learned that I was too attached to my idea to consider whether every part of it was feasible, so in the next project I will focus more on details in the brainstorming phase.
+
 ## Trần Chí Minh {.unnumbered}
+
+I am Tran Chi Minh, and I was responsible for the GitHub repository, the README and the presentation slides.
+
+I set up the repository with the requirements file and the output folders. I also tracked the raw CSV files with Git LFS at first, but the team later removed it, and the notebook now downloads the data itself. I added sections 3.2 and 3.3 to the notebook, which build the SQ2 panel and save the cleaned tables. I then moved the README from our draft repository to the final one section by section, and I prepared the slides from our results. I used Claude for much of the README, Git and slide work, so my job was also to guide it and review its output.
+
+Git was my biggest challenge. I had a rebase conflict, and my push failed because GitHub no longer accepts passwords. I solved both with help from Claude, and I now use an access token. The README was also hard to keep up to date, since my teammates kept changing their sections.
+
+I learned how commits, branches and tokens work in practice, and I saw that other people can only reproduce a project if its setup steps are clear. I also learned that a team should agree before anyone changes a shared file.
+
+I would commit my work regularly from the first week next time, and I would review the README and the slides with the team earlier.
 
 ## Trần Minh Phú {.unnumbered}
 
+My part of the project was the notebook setup, the first half of the EDA (4.1) and the first three steps of SQ1 (5.1.1 to 5.1.3).
+
+The setup cell loads the packages, sets the folders and chart style, and prints the package versions, so anyone can rerun the notebook and get the same figures. Section 4.1 showed that games with Chinese had 251% more reviews, but they were also newer and translated into more languages, which is why the project uses linear regression instead of comparing medians. My SQ1 steps kept 20% of the games for testing and trained one model for all genres and one for each genre. R2 was 0.32 on both sets, so the SQ1 result of 101% more reviews also holds for new games.
+
+Windows Smart App Control blocked scikit-learn on my laptop, so my notebook stopped at the import cell while it ran for everyone else. Git was also new to me, and when the history on GitHub was rewritten, I had to back up my cells, reset my copy and add them back.
+
+I also pushed the genre models without the HC1 correction, which gave them the wrong confidence intervals. This showed me that a notebook can run without errors and still give a wrong answer.
+
+I would run the whole notebook and compare the key numbers before every commit in the next project. I would also ask the team to work in separate branches, so one push cannot overwrite another member's work.
+
 ## Đinh Khải Hưng {.unnumbered}
 
+I am Dinh Khai Hung, and I was mainly responsible for turning our analysis into a working web app. My secondary tasks were cleaning the raw input data and training the SQ1 genre models.
+
+Firstly, I defined the genre labels and removed invalid games between steps 3.1.5 and 3.1.8. Then, I ran linear regression models on review counts to answer SQ1. Lastly, I built a Streamlit app that loads those saved models. It helps game studios estimate the reach of their game, obtain advice on Chinese translation, and compare the game to similar ones.
+
+My biggest challenge was deployment. Our raw data used to be stored in Git LFS, so Streamlit Cloud downloaded 627 MB on every clone, which slowed the app down significantly. I removed the files from Git and had the notebook download them from HuggingFace instead. That fix greatly enhanced the app's performance.
+
+Technically, I learned to present uncertainty honestly: our results show that Chinese support goes with more reviews, not that it causes them. Also, I practiced branching and forking on GitHub to separate experimental work from completed work. As a team member, I learned that clear workflows need to be defined before development to reduce conflicting changes.
+
+Next time, I would agree on team roles at the beginning and start on the app sooner, so that we have more time to refine our results and observations.
+
 ## Khúc Nhật Minh {.unnumbered}
+
+My role was data collection, part of the EDA and sub-question 2 (SQ2). I wrote section 2 (data collection) and the data README, set up the project folder structure and uploaded the raw data, at first with Git LFS. In EDA 4.2, I counted the games that added Simplified Chinese after launch and compared their review growth with games that did not. I then built and tested the SQ2 model for all genres (5.2 to 5.2.3A), which held up on unseen games (R2 0.68). Games that added Chinese got about 33% more new reviews per month than similar games (10% to 61%). In model deployment (6.1-6.2), I turned our results into advice for each type of studio and listed ways to extend the project. My commits in the team repository show this.
+
+Steam publishes no sales, so review count stood in for reach. Our data could not prove that the translation caused the extra reviews, so I avoided overclaiming. Git was also hard. We first used Git LFS for the large files, but later dropped it, and the notebook now downloads the data itself. Small commits and pulling before pushing reduced merge conflicts.
+
+I learned to break a business question into testable sub-questions, compare similar games with a regression model and present results clearly. In teamwork, giving each section a clear owner stopped us overwriting each other's work.
+
+Next time we should agree on notebook structure and Git workflow on day one, with earlier deadlines.
 
 {{< pagebreak >}}
 
