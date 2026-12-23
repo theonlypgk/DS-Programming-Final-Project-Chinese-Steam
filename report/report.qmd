@@ -594,10 +594,7 @@ The project can be extended in three ways:
 
 #### Model deployment (BONUS CHALLENGE) {.unnumbered}
 
-- A web app (bonus) is built with Streamlit and is [online](https://chinese-for-steam-games.streamlit.app), because a studio can then use the results without opening the notebook.
-- The app has three pages: Estimator gives advice for one game, Explorer compares real games with and without Chinese, and Method explains the numbers and their limits.
-- The app loads the models saved by the notebook and does not train them again, and tests check that its numbers equal the saved results of the notebook. It therefore shows the same results as this report.
-- The app is hosted on Streamlit Community Cloud and is updated each time the `main` branch of the repository changes.
+Refer to the Bonus Challenge section on the last page.
 
 {{< pagebreak >}}
 
@@ -779,3 +776,40 @@ show(table, "Genre")
 ::::
 
 :::
+
+{{< pagebreak >}}
+
+```{=typst}
+// Back to the normal text size, table style and figure numbers after the Appendix.
+#set text(size: 12pt)
+#set figure(numbering: "1")
+#set table(stroke: 0.5pt + gray, inset: (x: 5pt, y: 5pt))
+#set par(justify: false)
+```
+
+# Bonus Challenge: interactive web app {.unnumbered}
+
+**App:** [chinese-for-steam-games.streamlit.app](https://chinese-for-steam-games.streamlit.app). **Code:** [app folder on GitHub](https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam/tree/main/app).
+
+A studio enters its game and gets the advice of this report without opening the notebook. The app has three pages.
+
+| Page | What a studio does |
+|:-----|:-------------------|
+| Estimator | Enters the genre, price and number of other languages of its game (and the year and reviews if it is already released). Gets the advice, the typical reviews per month with and without Chinese, and similar games on Steam. |
+| Explorer | Compares real games with and without Chinese by genre, release year, price or other languages, and sees the advice for each genre. |
+| Method | Shows how the numbers were found, how well the models explain the reviews (R2), and what the numbers cannot tell. |
+
+![The Estimator page of the live app](bonus_app_estimator.png){#fig-bonus-app width="45%"}
+
+**How it was built**
+
+- The app uses Streamlit. The page files only lay out the screen, and all numbers come from one separate file (`app/core.py`).
+- It does not train any model. It loads the models of section 5 saved in `outputs/models/`.
+- 101 tests check that the numbers the app shows equal the saved results in `outputs/results/`.
+- A group with too few games gets a warning instead of advice.
+
+**How it was deployed**
+
+- The app is hosted on Streamlit Community Cloud and is updated each time the `main` branch changes.
+- The cloud first clones the repository. The raw data is no longer in Git LFS (the notebook downloads and checks it), so the clone fell from 627 MB to about 55 MB.
+- It then installs the packages from `requirements.txt`, the one file shared by the notebook, the app, the tests and the cloud build.
