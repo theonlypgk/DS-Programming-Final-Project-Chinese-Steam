@@ -5,7 +5,7 @@ DATA2010 Data Science Programming, final project.
 - **Question:** should a Steam game support Simplified Chinese, for which genres, and when?
 - **Data:** two snapshots of the Steam catalogue (2024-01-11 and 2026-06-20; FronkonGames, 2024, 2026).
 - **Approach:** reach = number of reviews. Both questions are answered in reviews per month. SQ1 compares games with and without Simplified Chinese; SQ2 compares games that added Simplified Chinese after launch with games that did not.
-- **App (bonus):** https://chinese-for-steam-games.streamlit.app, for studios to use the results without the notebook (see [6.3](#63-interactive-app-bonus)).
+- **App (bonus):** https://chinese-for-steam-games.streamlit.app, for studios to use the results without the notebook (see [section 6](#6-model-deployment)).
 
 The notebook `scripts/steam_chinese_analysis.ipynb` has the same sections as this file.
 
@@ -18,10 +18,15 @@ The notebook `scripts/steam_chinese_analysis.ipynb` has the same sections as thi
   - [4. Data analysis / EDA](#4-data-analysis--eda)
   - [5. Data modelling](#5-data-modelling)
   - [6. Model deployment](#6-model-deployment)
-- [Limitations](#limitations)
-- [Team and contributions](#team-and-contributions)
-- [Use of AI tools](#use-of-ai-tools)
-- [References](#references)
+- [III. Conclusion](#iii-conclusion)
+  - [What we have done](#what-we-have-done)
+  - [Results we achieved](#results-we-achieved)
+  - [Project limitations](#project-limitations)
+  - [Future directions](#future-directions)
+- [IV. Additional information](#iv-additional-information)
+  - [Team and contributions](#team-and-contributions)
+  - [Use of AI tools](#use-of-ai-tools)
+  - [References](#references)
 
 ---
 
@@ -38,7 +43,7 @@ outputs/tables/                        stage 3: output tables as csv (read back 
 outputs/eda/                           stage 4: EDA tables and figures
 outputs/results/                       stage 5: result tables and figures
 outputs/models/                        stage 5: fitted models saved for the app
-app/                                   stage 6: interactive app (Streamlit), run in step 6, described in 6.3
+app/                                   stage 6: interactive app (Streamlit), run in step 6, described in section 6
 tests/                                 tests of the app: its numbers must equal outputs/results/
 .streamlit/                            look of the app
 report/                                report and reflections
@@ -126,7 +131,7 @@ open report/report.pdf
 
 ## Step 6. Run the bonus app
 
-The app is online at https://chinese-for-steam-games.streamlit.app, so this step is only needed to run it on your computer. It only needs steps 1-3, because the models and tables it reads are already in `outputs/`. Its three pages are described in [6.3](#63-interactive-app-bonus).
+The app is online at https://chinese-for-steam-games.streamlit.app, so this step is only needed to run it on your computer. It only needs steps 1-3, because the models and tables it reads are already in `outputs/`. Its three pages are described in [section 6](#6-model-deployment).
 
 1. Run in the same terminal as step 3:
 
@@ -424,9 +429,38 @@ The table shows the % of extra reviews per month of games that have Chinese (SQ1
 
 ## 6. Model deployment
 
-The working pilot is the notebook `scripts/steam_chinese_analysis.ipynb`: *Run All* goes from the raw data to the advice for each genre.
+**Open the app:** https://chinese-for-steam-games.streamlit.app
 
-### 6.1 Use of the results by a studio
+The app lets a studio use the results without the notebook. It is hosted on Streamlit Community Cloud and is updated each time the `main` branch changes. It has three pages:
+
+| Page | What a studio does |
+|---|---|
+| Estimator | Enters its game (genre, price, other languages, and for a released game its year and reviews) and gets the advice, the typical reviews per month with and without Chinese, and similar games on Steam. For a released game, it also shows the typical new reviews per month by number of languages added. |
+| Explorer | Filters the cleaned games, chooses what to compare them by (e.g. genre or price), sees the reviews per month of the middle game with and without Chinese, and sees the advice for each genre. Groups with too few games are marked, because a few popular games can change their results a lot. |
+| Method | Reads how the numbers were found, how well the models explain the reviews (R²), what the numbers cannot tell, and the sources. |
+
+The app does not train any model. It reuses the models already trained in section 5 and saved in `outputs/models/`, so it shows the same numbers as section 5. The tests in `tests/` check the results: they compare the numbers the app shows with the saved results in `outputs/results/`, and they fail if the two differ.
+
+---
+
+# III. Conclusion
+
+## What we have done
+
+- **Question:** we asked whether a Steam game should support Simplified Chinese, for which genres, and when.
+- **Data:** we downloaded two snapshots of the Steam catalogue (January 2024 and June 2026) and cleaned them, which left 47,164 games for SQ1. We then followed 22,597 of the 2024 games into 2026 for SQ2, and 321 of them added Chinese.
+- **Analysis:** we compared games with and without Chinese in tables and graphs, to see the raw differences before any model was trained.
+- **Models:** we used linear regression to compare similar games, first for SQ1 (games with and without Chinese) and then for SQ2 (games that added Chinese after launch). A decision rule then turned both results into advice for each genre (SQ3).
+- **App:** we built an interactive app so that a studio can use the results without the notebook (section 6).
+
+## Results we achieved
+
+- **Support Chinese:** games with Simplified Chinese get about 20 reviews per month, where similar games without it get 10 (+101%).
+- **Launch or later:** adding it later still helps, but less: about 13 new reviews per month vs 10 (+33%).
+- **Languages:** a studio that adds Chinese later does best with 1-4 other languages (about 24 new reviews per month vs 10 for a similar game that added none).
+- **Genres:** the gain is largest in Casual and Strategy and smallest in Action. Racing, Sports and Massively Multiplayer have too few games for a clear answer.
+
+The advice for each kind of studio:
 
 | Studio | Advice | Reason |
 |---|---|---|
@@ -435,32 +469,7 @@ The working pilot is the notebook `scripts/steam_chinese_analysis.ipynb`: *Run A
 | Released game without Chinese | Add Chinese together with 1-4 other languages. | This looks like the most efficient choice, although the gain is not guaranteed (5.2.4). |
 | Racing, Sports or Massively Multiplayer game | Do not decide from these results. | These genres have too few games for a clear answer (5.1.4). |
 
-### 6.2 Extensions of the project
-
-| Extension | Benefit |
-|---|---|
-| Save a new snapshot every month. | The month a game added Chinese becomes known, so its reviews before and after can be compared. |
-| Add the dates of big updates and sales. | Games that added Chinese can be compared with games that had a similar update or sale. |
-| Add the cost of a translation, e.g. from the number of words in the game. | A studio can see whether the extra reach is worth the price. |
-| Run SQ2 again when more games have added Chinese. | The results per genre become more certain. |
-
-### 6.3 Interactive app (bonus)
-
-**Open the app:** https://chinese-for-steam-games.streamlit.app
-
-The app lets a studio use the results without the notebook. It has three pages:
-
-| Page | What a studio does |
-|---|---|
-| Estimator | Enters its game (genre, price, other languages, and for a released game its year and reviews) and gets the advice, the typical reviews per month with and without Chinese, and similar games on Steam. |
-| Explorer | Filters the cleaned games and compares those with and without Chinese, and sees the advice for each genre. |
-| Method | Reads how the numbers were found and what they cannot tell. |
-
-The app does not train any model. It loads the models that section 5 saves in `outputs/models/`, so it shows the same numbers as this report. The tests in `tests/` check this.
-
----
-
-## Limitations
+## Project limitations
 
 Section numbers follow the notebook.
 
@@ -474,6 +483,19 @@ Section numbers follow the notebook.
 | 5.2.4 | Part of the gain after adding Chinese may come from a big update, a sale or promotion at the same time, because the data does not show what else a studio did. |
 | 5.3 | SQ1 does not show when a game added Chinese. However, games that added it after launch gain less (33% vs 101%), so the gap between translating at launch and later likely remains. |
 | 5.3 | The data has no translation costs, so a studio still has to compare the advice with the price of its own translation. |
+
+## Future directions
+
+| Extension | Benefit |
+|---|---|
+| Save a new snapshot every month. | The month a game added Chinese becomes known, so its reviews before and after can be compared. |
+| Add the dates of big updates and sales. | Games that added Chinese can be compared with games that had a similar update or sale. |
+| Add the cost of a translation, e.g. from the number of words in the game. | A studio can see whether the extra reach is worth the price. |
+| Run SQ2 again when more games have added Chinese. | The results per genre become more certain. |
+
+---
+
+# IV. Additional information
 
 ## Team and contributions
 
