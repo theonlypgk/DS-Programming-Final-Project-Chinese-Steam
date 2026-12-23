@@ -35,7 +35,14 @@ def show(table, first):
     return Markdown("\n".join(lines))
 ```
 
+```{=typst}
+// Web links are blue and underlined. Links inside the report (e.g. to a reference) keep the normal text style.
+#show link: it => if type(it.dest) == str { set text(fill: rgb("#0563C1")); underline(it) } else { it }
+```
+
 **GitHub repository:** [theonlypgk/DS-Programming-Final-Project-Chinese-Steam](https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam)
+
+**Bonus app:** [chinese-for-steam-games.streamlit.app](https://chinese-for-steam-games.streamlit.app)
 
 # Introduction
 
@@ -585,13 +592,12 @@ The project can be extended in three ways:
 - Both questions use reviews per month, because SQ1 covers the whole life of a game while SQ2 covers only the 29 months between the two snapshots.
 - A decision rule is used for SQ3, to turn the results of SQ1 and SQ2 into advice.
 
-#### Model deployment {.unnumbered}
+#### Model deployment (BONUS CHALLENGE) {.unnumbered}
 
-- The working pilot is the notebook, where one run goes from the raw data to the advice.
-- The advice is written separately for new and released games, followed by possible extensions.
-- A web app (bonus) is built with Streamlit, because a studio can then use the results without opening the notebook.
+- A web app (bonus) is built with Streamlit and is [online](https://chinese-for-steam-games.streamlit.app), because a studio can then use the results without opening the notebook.
 - The app has three pages: Estimator gives advice for one game, Explorer compares real games with and without Chinese, and Method explains the numbers and their limits.
-- The app loads the models saved by the notebook and does not train them again, therefore it shows the same results as this report.
+- The app loads the models saved by the notebook and does not train them again, and tests check that its numbers equal the saved results of the notebook. It therefore shows the same results as this report.
+- The app is hosted on Streamlit Community Cloud and is updated each time the `main` branch of the repository changes.
 
 {{< pagebreak >}}
 
@@ -691,7 +697,7 @@ Next time, I would agree on team roles at the beginning and start on the app soo
 
 ## Khúc Nhật Minh {.unnumbered}
 
-My role was data collection, part of the EDA and sub-question 2 (SQ2). I wrote section 2 (data collection) and the data README, set up the project folder structure and uploaded the raw data, at first with Git LFS. In EDA 4.2, I counted the games that added Simplified Chinese after launch and compared their review growth with games that did not. I then built and tested the SQ2 model for all genres (5.2 to 5.2.3A), which held up on unseen games (R2 0.68). Games that added Chinese got about 33% more new reviews per month than similar games (10% to 61%). In model deployment (6.1-6.2), I turned our results into advice for each type of studio and listed ways to extend the project. My commits in the team repository show this.
+My role was data collection, part of the EDA and sub-question 2 (SQ2). I wrote section 2 (data collection) and the data README, set up the project folder structure and uploaded the raw data, at first with Git LFS. In EDA 4.2, I counted the games that added Simplified Chinese after launch and compared their review growth with games that did not. I then built and tested the SQ2 model for all genres (5.2 to 5.2.3A), which held up on unseen games (R2 0.68). Games that added Chinese got about 33% more new reviews per month than similar games (10% to 61%). In model deployment (section 6), I turned our results into advice for each type of studio and listed ways to extend the project. My commits in the team repository show this.
 
 Steam publishes no sales, so review count stood in for reach. Our data could not prove that the translation caused the extra reviews, so I avoided overclaiming. Git was also hard. We first used Git LFS for the large files, but later dropped it, and the notebook now downloads the data itself. Small commits and pulling before pushing reduced merge conflicts.
 
