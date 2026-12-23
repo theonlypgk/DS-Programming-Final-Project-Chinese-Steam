@@ -667,13 +667,13 @@ I would commit my work regularly from the first week next time, and I would revi
 
 ## Trần Minh Phú {.unnumbered}
 
-My part of the project was the notebook setup, the first half of the EDA (4.1) and the first three steps of SQ1 (5.1.1 to 5.1.3).
+My part of the project was the notebook setup, the first half of the EDA (4.1) and the first steps of SQ1 (5.1.1 to 5.1.3A).
 
-The setup cell loads the packages, sets the folders and chart style, and prints the package versions, so anyone can rerun the notebook and get the same figures. Section 4.1 showed that games with Chinese had 251% more reviews, but they were also newer and translated into more languages, which is why the project uses linear regression instead of comparing medians. My SQ1 steps kept 20% of the games for testing and trained one model for all genres and one for each genre. R2 was 0.32 on both sets, so the SQ1 result of 101% more reviews also holds for new games.
+The setup cell loads the packages, sets the folders and chart style, and prints the package versions, so anyone can get the same figures. Section 4.1 showed that games with Chinese had 251% more reviews, but they were also newer and translated into more languages, which is why the project uses linear regression. For SQ1, I kept 20% of the games for testing, then trained and tested the model for all genres. Its R2 was 0.32 on both sets, so it predicts new games about as well as the games it learned from. Hung then continued with the genre models and the final results.
 
-Windows Smart App Control blocked scikit-learn on my laptop, so my notebook stopped at the import cell while it ran for everyone else. Git was also new to me, and when the history on GitHub was rewritten, I had to back up my cells, reset my copy and add them back.
+Windows Smart App Control blocked scikit-learn on my laptop, so my notebook stopped at the import cell. Git was also new to me, and when the history on GitHub was rewritten, I had to back up my cells, reset my copy and add them back.
 
-I also pushed the genre models without the HC1 correction, which gave them the wrong confidence intervals. This showed me that a notebook can run without errors and still give a wrong answer.
+I also pushed some SQ1 code without the HC1 correction, which gave the wrong confidence intervals. This showed me that a notebook can run without errors and still give a wrong answer.
 
 I would run the whole notebook and compare the key numbers before every commit in the next project. I would also ask the team to work in separate branches, so one push cannot overwrite another member's work.
 
