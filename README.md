@@ -490,7 +490,6 @@ Section numbers follow the notebook.
 |---|---|
 | Save a new snapshot every month. | The month a game added Chinese becomes known, so its reviews before and after can be compared. |
 | Add the dates of big updates and sales. | Games that added Chinese can be compared with games that had a similar update or sale. |
-| Add the cost of a translation, e.g. from the number of words in the game. | A studio can see whether the extra reach is worth the price. |
 | Run SQ2 again when more games have added Chinese. | The results per genre become more certain. |
 
 ---

@@ -559,7 +559,7 @@ The project can be extended in three ways:
 
 - Monthly snapshots, to compare the reviews of a game before and after it adds Chinese.
 - Dates of updates and sales, to separate their effect from that of Chinese.
-- Translation costs, to check whether the gain is worth the price.
+- A new run of SQ2 with more games, to make the results of each genre more certain.
 
 {{< pagebreak >}}
 
