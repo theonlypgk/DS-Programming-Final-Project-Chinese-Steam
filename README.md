@@ -35,6 +35,7 @@ The notebook `scripts/steam_chinese_analysis.ipynb` has the same sections as thi
 **Files**
 
 ```
+run.bat / run.command                  run the whole project with one click (Windows / Mac)
 scripts/steam_chinese_analysis.ipynb   all the code
 requirements.txt                       exact package versions
 data/README.md                         description of the dataset
@@ -43,20 +44,20 @@ outputs/tables/                        stage 3: output tables as csv (read back 
 outputs/eda/                           stage 4: EDA tables and figures
 outputs/results/                       stage 5: result tables and figures
 outputs/models/                        stage 5: fitted models saved for the app
-app/                                   stage 6: interactive app (Streamlit), run in step 6, described in section 6
+app/                                   stage 6: interactive app (Streamlit), described in section 6
 tests/                                 tests of the app: its numbers must equal outputs/results/
 .streamlit/                            look of the app
 report/                                report and reflections
 _quarto.yml                            settings to build the report
 ```
 
-- `data/` = input only; `outputs/` = everything the notebook writes → Run All writes it again.
+- `data/` = input only; `outputs/` = everything the notebook writes → each run writes it again.
 
-You need [Git](https://git-scm.com) and [VS Code](https://code.visualstudio.com) on your computer. Run the commands one line at a time, and wait until each one finishes.
+You need [Git](https://git-scm.com) on your computer. Run the commands one line at a time, and wait until each one finishes.
 
 ## Step 1. Install the tools (once per computer)
 
-1. Open VS Code and click *Terminal → New Terminal*.
+1. Open a terminal (Windows: *PowerShell*, Mac: *Terminal*).
 2. Install Python 3.13 and Quarto (builds the report).
 
    **Windows** (if a question appears, type `Y` and press Enter)
@@ -71,94 +72,43 @@ You need [Git](https://git-scm.com) and [VS Code](https://code.visualstudio.com)
    brew install --cask quarto
    ```
 
-3. Click the *Extensions* icon on the left of VS Code, then search for and install **Python** and **Jupyter** (both by Microsoft).
-4. Close VS Code completely and open it again, so that it finds the new tools.
-
 ## Step 2. Download the project (about 55 MB)
 
-1. Click *Terminal → New Terminal* and run (Windows and Mac):
-   ```
-   cd ~
-   git clone https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam.git steam-project
-   ```
-
-   If `steam-project` already exists, run this line instead and open `steam-project-2` below:
-   ```
-   git clone https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam.git steam-project-2
-   ```
-
-2. Click *File → Open Folder* and choose `steam-project` in your home folder (Windows: `C:\Users\<your name>`, Mac: `/Users/<your name>`). If VS Code asks, click *Yes, I trust the authors*.
-
-## Step 3. Install the packages
-
-Click *Terminal → New Terminal* and run:
-
-**Windows** (if "running scripts is disabled" appears in red, ignore it, because these commands still work)
-```
-py -3.13 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-**Mac**
-```
-python3.13 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-```
-
-## Step 4. Run the notebook (Windows and Mac)
-
-1. In the file list on the left, open `scripts` → `steam_chinese_analysis.ipynb`.
-2. Click *Select Kernel* (top right) → *Python Environments* → `.venv`. If `.venv` is not in the list, press *Ctrl + Shift + P* (Mac: *Cmd + Shift + P*), choose *Developer: Reload Window*, then select the kernel again.
-3. Click *Run All* (top). It takes about one minute, and every cell should finish without an error. The first run also downloads the two raw files (about 650 MB) into `data/raw/`, which can take a few minutes on a slow connection. If the download stops, run the download cell again.
-
-## Step 5. Build the report
-
-Run in the same terminal as step 3:
+Run in the same terminal. The last line opens the project folder in a new window.
 
 **Windows**
 ```
-$env:QUARTO_PYTHON = "$PWD\.venv\Scripts\python.exe"
-quarto render
-start report\report.pdf
+cd ~
+git clone https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam.git steam-project
+explorer steam-project
 ```
 
 **Mac**
 ```
-export QUARTO_PYTHON="$PWD/.venv/bin/python"
-quarto render
-open report/report.pdf
+cd ~
+git clone https://github.com/theonlypgk/DS-Programming-Final-Project-Chinese-Steam.git steam-project
+open steam-project
 ```
 
-## Step 6. Run the bonus app
+If `steam-project` already exists, use another name in the last two lines, for example `steam-project-2`.
 
-The app is online at https://chinese-for-steam-games.streamlit.app, so this step is only needed to run it on your computer. It only needs steps 1-3, because the models and tables it reads are already in `outputs/`. Its three pages are described in [section 6](#6-model-deployment).
+## Step 3. Run the project with one click
 
-1. Run in the same terminal as step 3:
+1. If `report/report.pdf` is open from an earlier run, close it, because Windows cannot replace an open file.
+2. In the folder window that opened in step 2, double-click `run.bat` (Windows) or `run.command` (Mac). Do not click it inside VS Code, because VS Code only shows the code of the file.
 
-   **Windows**
-   ```
-   .venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
-   ```
+This one click does everything in this order:
+1. It deletes the old results (the report, the outputs of the notebook, and the tables, graphs and models in `outputs/`), so that everything you see afterwards is new. The `report/` folder opens to show that `report.pdf` is gone.
+2. It installs the packages.
+3. It downloads the raw data, runs the notebook from start to end and builds the report.
 
-   **Mac**
-   ```
-   .venv/bin/python -m streamlit run app/streamlit_app.py
-   ```
+When it is finished, the report opens by itself. The notebook also opens if VS Code is installed, with all its tables and graphs.
 
-2. If the terminal asks for an email, press Enter to skip it. The app then opens in the browser. If it does not, open `http://localhost:8501`.
-3. Keep the terminal open while using the app. To stop the app, press *Ctrl + C* in the terminal (Windows and Mac).
+The first run takes a few minutes, because it installs the packages and downloads the two raw files (about 650 MB) into `data/raw/`. Later runs take about one minute. If the download stops, double-click the file again.
 
-To run the tests of the app (optional), stop the app first and run:
+## Step 4. Open the bonus app
 
-**Windows**
-```
-.venv\Scripts\python.exe -m pytest tests
-```
-
-**Mac**
-```
-.venv/bin/python -m pytest tests
-```
+The app is online at https://chinese-for-steam-games.streamlit.app. Its three pages are described in [section 6](#6-model-deployment).
 
 ## How to read the notebook
 - The steps have the same numbers as in this file (for example 3.1.4 or 4.1.2).
