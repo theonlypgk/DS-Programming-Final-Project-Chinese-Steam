@@ -5,9 +5,24 @@ cd "$(dirname "$0")" || exit 1
 # Hide messages that are not errors.
 export PIP_DISABLE_PIP_VERSION_CHECK=1
 
-# Stop early if a tool is missing, because the run cannot finish without it.
-command -v quarto >/dev/null || { echo "Quarto is not installed. See step 1 in README.md."; exit 1; }
-[ -x .venv/bin/python ] || python3.13 -m venv .venv || { echo "Python 3.13 is not installed. See step 1 in README.md."; exit 1; }
+# Download Quarto and Python into .tools if this computer does not have them. Tools that are already there are skipped.
+export PATH="$PATH:$PWD/.tools/quarto/bin:/opt/homebrew/bin:/usr/local/bin"
+if ! command -v quarto >/dev/null; then
+    echo "Quarto is missing. Downloading it, 210 MB, please wait ..."
+    mkdir -p .tools/quarto
+    curl -fL -# https://github.com/quarto-dev/quarto-cli/releases/download/v1.8.27/quarto-1.8.27-macos.tar.gz | tar -xz -C .tools/quarto
+fi
+command -v quarto >/dev/null || { echo "Quarto could not be downloaded. Check the internet and double-click run.command again."; exit 1; }
+
+[ -x .venv/bin/python ] || python3.13 -m venv .venv 2>/dev/null
+if [ ! -x .venv/bin/python ]; then
+    echo "Python 3.13 is missing. Downloading it, please wait ..."
+    mkdir -p .tools/uv
+    CHIP=$([ "$(uname -m)" = arm64 ] && echo aarch64 || echo x86_64)
+    curl -fL -# "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-$CHIP-apple-darwin.tar.gz" | tar -xz --strip-components=1 -C .tools/uv
+    .tools/uv/uv venv --clear --seed --python 3.13 .venv
+fi
+[ -x .venv/bin/python ] || { echo "Python 3.13 could not be downloaded. Check the internet and double-click run.command again."; exit 1; }
 
 # Delete the old results first, so that everything seen afterwards comes from this run.
 rm -f report/report.pdf

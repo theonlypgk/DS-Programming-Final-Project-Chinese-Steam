@@ -7,10 +7,25 @@ set PYTHONUTF8=1
 set PIP_DISABLE_PIP_VERSION_CHECK=1
 set PYTHONWARNINGS=ignore::RuntimeWarning:zmq._future
 
-rem Stop early if a tool is missing, because the run cannot finish without it.
-where quarto >nul 2>nul || (echo Quarto is not installed. See step 1 in README.md. & pause & exit /b 1)
-if not exist ".venv\Scripts\python.exe" py -3.13 -m venv .venv
-if not exist ".venv\Scripts\python.exe" (echo Python 3.13 is not installed. See step 1 in README.md. & pause & exit /b 1)
+rem Download Quarto and Python into .tools if this computer does not have them. Tools that are already there are skipped.
+set "PATH=%~dp0.tools\quarto\bin;%PATH%"
+where quarto >nul 2>nul || (
+    echo Quarto is missing. Downloading it, 130 MB, please wait ...
+    if not exist ".tools\quarto" mkdir ".tools\quarto"
+    "%SystemRoot%\System32\curl.exe" -f -L -# -o ".tools\quarto.zip" https://github.com/quarto-dev/quarto-cli/releases/download/v1.8.27/quarto-1.8.27-win.zip
+    "%SystemRoot%\System32\tar.exe" -xf ".tools\quarto.zip" -C ".tools\quarto"
+)
+where quarto >nul 2>nul || (echo Quarto could not be downloaded. Check the internet and double-click run.bat again. & pause & exit /b 1)
+
+if not exist ".venv\Scripts\python.exe" py -3.13 -m venv .venv 2>nul
+if not exist ".venv\Scripts\python.exe" (
+    echo Python 3.13 is missing. Downloading it, please wait ...
+    if not exist ".tools\uv" mkdir ".tools\uv"
+    "%SystemRoot%\System32\curl.exe" -f -L -# -o ".tools\uv.zip" https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-pc-windows-msvc.zip
+    "%SystemRoot%\System32\tar.exe" -xf ".tools\uv.zip" -C ".tools\uv"
+    ".tools\uv\uv.exe" venv --clear --seed --python 3.13 .venv
+)
+if not exist ".venv\Scripts\python.exe" (echo Python 3.13 could not be downloaded. Check the internet and double-click run.bat again. & pause & exit /b 1)
 
 rem Delete the old results first, so that everything seen afterwards comes from this run.
 if exist "report\report.pdf" del /q "report\report.pdf"

@@ -53,28 +53,11 @@ _quarto.yml                            settings to build the report
 
 - `data/` = input only; `outputs/` = everything the notebook writes → each run writes it again.
 
-You need [Git](https://git-scm.com) on your computer. Run the commands one line at a time, and wait until each one finishes.
+You need [Git](https://git-scm.com) to download the project and [VS Code](https://code.visualstudio.com) to look at the notebook. Python 3.13 and Quarto (builds the report) are downloaded in step 2 if they are missing.
 
-## Step 1. Install the tools (once per computer)
+## Step 1. Download the project (about 55 MB)
 
-1. Open a terminal (Windows: *PowerShell*, Mac: *Terminal*).
-2. Install Python 3.13 and Quarto (builds the report).
-
-   **Windows** (if a question appears, type `Y` and press Enter)
-   ```
-   winget install Python.Python.3.13
-   winget install Posit.Quarto
-   ```
-
-   **Mac** (needs [Homebrew](https://brew.sh))
-   ```
-   brew install python@3.13
-   brew install --cask quarto
-   ```
-
-## Step 2. Download the project (about 55 MB)
-
-Run in the same terminal. The last line opens the project folder in a new window.
+Open a terminal (Windows: *PowerShell*, Mac: *Terminal*) and run the commands one line at a time. The last line opens the project folder in a new window.
 
 **Windows**
 ```
@@ -92,21 +75,18 @@ open steam-project
 
 If `steam-project` already exists, use another name in the last two lines, for example `steam-project-2`.
 
-## Step 3. Run the project with one click
+## Step 2. Run the project with one click
 
-1. If `report/report.pdf` is open from an earlier run, close it, because Windows cannot replace an open file.
-2. In the folder window that opened in step 2, double-click `run.bat` (Windows) or `run.command` (Mac). Do not click it inside VS Code, because VS Code only shows the code of the file.
+In the folder window that opened in step 1, double-click `run.bat` (Windows) or `run.command` (Mac) (do not click it inside VS Code).
 
-This one click does everything in this order:
-1. It deletes the old results (the report, the outputs of the notebook, and the tables, graphs and models in `outputs/`), so that everything you see afterwards is new. The `report/` folder opens to show that `report.pdf` is gone.
-2. It installs the packages.
-3. It downloads the raw data, runs the notebook from start to end and builds the report.
+This one click:
+1. Downloads Python 3.13 and Quarto if they are missing, and skips them if they are already installed.
+2. Deletes the old results: the report, the notebook outputs, and the tables, graphs and models in `outputs/`. Opens the `report/` folder to show that `report.pdf` is gone.
+3. Installs the packages.
+4. Downloads the raw data, runs the notebook from start to end and builds the report.
+5. Opens the new report, and the notebook with all its tables and graphs in VS Code.
 
-When it is finished, the report opens by itself. The notebook also opens if VS Code is installed, with all its tables and graphs.
-
-The first run takes a few minutes, because it installs the packages and downloads the two raw files (about 650 MB) into `data/raw/`. Later runs take about one minute. If the download stops, double-click the file again.
-
-## Step 4. Open the bonus app
+## Step 3. Open the bonus app
 
 The app is online at https://chinese-for-steam-games.streamlit.app. Its three pages are described in [section 6](#6-model-deployment).
 
